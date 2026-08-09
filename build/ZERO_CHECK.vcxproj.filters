@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="G:\Elion\000000\build\CMakeFiles\f39d067c5fdd76f784d835b478cb9723\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{F9051082-3289-332A-80E6-9A1414B3F1FD}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

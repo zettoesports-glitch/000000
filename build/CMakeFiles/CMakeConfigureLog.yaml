@@ -1,0 +1,1703 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineSystem.cmake:212 (message)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      The system is: Windows - 10.0.19045 - AMD64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/"
+    found: "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Users\\Franc\\VulkanSDK\\1.3.296.0\\Bin"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\110\\Tools\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\ManagementStudio\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "c:\\Program Files (x86)\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\DTS\\Binn\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\Franc\\AppData\\Roaming\\npm"
+        - "C:\\Users\\Franc\\.dotnet\\tools"
+        - "C:\\Users\\Franc\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity IDE\\bin"
+        - "C:\\Users\\Franc\\bin"
+        - "C:\\MuOnline\\SRC ThangCuoi\\Ia"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\Franc\\.grok\\bin"
+        - "C:\\Users\\Franc\\.bun\\bin"
+        - "C:\\Tools\\kimi-code\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Kiro\\bin"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      Vers├úo do MSBuild 18.8.2+ce25c0108 para .NET Framework
+      Compila├º├úo de 08/08/2026 23:19:05 iniciada.
+      
+      Projeto "G:\\Elion\\000000\\build\\CMakeFiles\\4.3.1-msvc1\\CompilerIdC\\CompilerIdC.vcxproj" no n├│ 1 (destinos padr├úo).
+      PrepareForBuild:
+        Criando o diret├│rio "Debug\\".
+        A sa├¡da estruturada est├í habilitada. A formata├º├úo do diagn├│stico do compilador refletir├í a hierarquia de erros. Consulte https://aka.ms/cpp/structured-output para obter mais detalhes.
+        Criando o diret├│rio "Debug\\CompilerIdC.tlog\\".
+      InitializeBuildStatus:
+        Criando "Debug\\CompilerIdC.tlog\\unsuccessfulbuild" porque "AlwaysCreate" foi especificado.
+        Tocando "Debug\\CompilerIdC.tlog\\unsuccessfulbuild".
+      VcpkgTripletSelection:
+        Using triplet "x64-windows" from "G:\\vcpkg\\installed\\x64-windows\\"
+        Using normalized configuration "Release"
+      ClCompile:
+        C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\HostX64\\x64\\CL.exe /c /I"G:\\vcpkg\\installed\\x64-windows\\include" /nologo /W0 /WX- /diagnostics:column /Od /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"Debug\\\\" /Fd"Debug\\vc145.pdb" /external:W0 /Gd /TC /FC /errorReport:queue CMakeCCompilerId.c
+        CMakeCCompilerId.c
+      Link:
+        C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdC.exe" /INCREMENTAL:NO /NOLOGO /LIBPATH:"G:\\vcpkg\\installed\\x64-windows\\lib" /LIBPATH:"G:\\vcpkg\\installed\\x64-windows\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib "G:\\vcpkg\\installed\\x64-windows\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdC.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdC.lib" /MACHINE:X64 Debug\\CMakeCCompilerId.obj
+        CompilerIdC.vcxproj -> G:\\Elion\\000000\\build\\CMakeFiles\\4.3.1-msvc1\\CompilerIdC\\CompilerIdC.exe
+      AppLocalFromInstalled:
+        "G:\\vcpkg\\vcpkg.exe" z-applocal --target-binary="G:\\Elion\\000000\\build\\CMakeFiles\\4.3.1-msvc1\\CompilerIdC\\CompilerIdC.exe" --installed-bin-dir="G:\\vcpkg\\installed\\x64-windows\\bin" --tlog-file="Debug\\CompilerIdC.tlog\\CompilerIdC.write.1u.tlog" --copied-files-log="Debug\\vcpkg.applocal.log"
+      PostBuildEvent:
+        for %%i in (cl.exe) do @echo CMAKE_C_COMPILER=%%~$PATH:i
+        :VCEnd
+        CMAKE_C_COMPILER=C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\cl.exe
+      FinalizeBuildStatus:
+        Excluindo o arquivo "Debug\\CompilerIdC.tlog\\unsuccessfulbuild".
+        Tocando "Debug\\CompilerIdC.tlog\\CompilerIdC.lastbuildstate".
+      Projeto de compila├º├úo pronto "G:\\Elion\\000000\\build\\CMakeFiles\\4.3.1-msvc1\\CompilerIdC\\CompilerIdC.vcxproj" (destinos padr├úo).
+      
+      Compila├º├úo com ├¬xito.
+          0 Aviso(s)
+          0 Erro(s)
+      
+      Tempo Decorrido 00:00:03.27
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.exe"
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "CompilerIdC.vcxproj"
+      
+      The C compiler identification is MSVC, found in:
+        G:/Elion/000000/build/CMakeFiles/4.3.1-msvc1/CompilerIdC/CompilerIdC.exe
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:65 (__resolve_tool_path)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:103 (__resolve_linker_path)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "link"
+    candidate_directories:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/"
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/Franc/AppData/Roaming/npm/"
+      - "C:/Users/Franc/.dotnet/tools/"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/"
+      - "C:/Users/Franc/bin/"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/Franc/.grok/bin/"
+      - "C:/Users/Franc/.bun/bin/"
+      - "C:/Tools/kimi-code/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/"
+    searched_directories:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/link.com"
+    found: "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/link.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Users\\Franc\\VulkanSDK\\1.3.296.0\\Bin"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\110\\Tools\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\ManagementStudio\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "c:\\Program Files (x86)\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\DTS\\Binn\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\Franc\\AppData\\Roaming\\npm"
+        - "C:\\Users\\Franc\\.dotnet\\tools"
+        - "C:\\Users\\Franc\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity IDE\\bin"
+        - "C:\\Users\\Franc\\bin"
+        - "C:\\MuOnline\\SRC ThangCuoi\\Ia"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\Franc\\.grok\\bin"
+        - "C:\\Users\\Franc\\.bun\\bin"
+        - "C:\\Tools\\kimi-code\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Kiro\\bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:65 (__resolve_tool_path)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:104 (__resolve_linker_path)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lld-link"
+    candidate_directories:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/"
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/Franc/AppData/Roaming/npm/"
+      - "C:/Users/Franc/.dotnet/tools/"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/"
+      - "C:/Users/Franc/bin/"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/Franc/.grok/bin/"
+      - "C:/Users/Franc/.bun/bin/"
+      - "C:/Tools/kimi-code/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/"
+    searched_directories:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/lld-link.com"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/lld-link.exe"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/lld-link"
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/lld-link.com"
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/lld-link.exe"
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/lld-link"
+      - "C:/Windows/System32/lld-link.com"
+      - "C:/Windows/System32/lld-link.exe"
+      - "C:/Windows/System32/lld-link"
+      - "C:/Windows/lld-link.com"
+      - "C:/Windows/lld-link.exe"
+      - "C:/Windows/lld-link"
+      - "C:/Windows/System32/wbem/lld-link.com"
+      - "C:/Windows/System32/wbem/lld-link.exe"
+      - "C:/Windows/System32/wbem/lld-link"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link"
+      - "C:/Windows/System32/OpenSSH/lld-link.com"
+      - "C:/Windows/System32/OpenSSH/lld-link.exe"
+      - "C:/Windows/System32/OpenSSH/lld-link"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/lld-link.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/lld-link.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/lld-link"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/lld-link.com"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/lld-link.exe"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/lld-link"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/lld-link.com"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/lld-link.exe"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/lld-link"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/lld-link.com"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/lld-link.exe"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/lld-link"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/lld-link.com"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/lld-link.exe"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/lld-link"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/lld-link.com"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/lld-link.exe"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/lld-link"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/lld-link.com"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/lld-link.exe"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/lld-link"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/lld-link.com"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/lld-link.exe"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/lld-link"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/lld-link.com"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/lld-link.exe"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/lld-link"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/lld-link.com"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/lld-link.exe"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/lld-link"
+      - "C:/Program Files/nodejs/lld-link.com"
+      - "C:/Program Files/nodejs/lld-link.exe"
+      - "C:/Program Files/nodejs/lld-link"
+      - "C:/Program Files/dotnet/lld-link.com"
+      - "C:/Program Files/dotnet/lld-link.exe"
+      - "C:/Program Files/dotnet/lld-link"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lld-link.com"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lld-link.exe"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lld-link"
+      - "C:/Program Files/Git/cmd/lld-link.com"
+      - "C:/Program Files/Git/cmd/lld-link.exe"
+      - "C:/Program Files/Git/cmd/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/lld-link"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/lld-link"
+      - "C:/Users/Franc/AppData/Roaming/npm/lld-link.com"
+      - "C:/Users/Franc/AppData/Roaming/npm/lld-link.exe"
+      - "C:/Users/Franc/AppData/Roaming/npm/lld-link"
+      - "C:/Users/Franc/.dotnet/tools/lld-link.com"
+      - "C:/Users/Franc/.dotnet/tools/lld-link.exe"
+      - "C:/Users/Franc/.dotnet/tools/lld-link"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/lld-link"
+      - "C:/Users/Franc/bin/lld-link.com"
+      - "C:/Users/Franc/bin/lld-link.exe"
+      - "C:/Users/Franc/bin/lld-link"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/lld-link.com"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/lld-link.exe"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/lld-link"
+      - "C:/Users/Franc/.grok/bin/lld-link.com"
+      - "C:/Users/Franc/.grok/bin/lld-link.exe"
+      - "C:/Users/Franc/.grok/bin/lld-link"
+      - "C:/Users/Franc/.bun/bin/lld-link.com"
+      - "C:/Users/Franc/.bun/bin/lld-link.exe"
+      - "C:/Users/Franc/.bun/bin/lld-link"
+      - "C:/Tools/kimi-code/bin/lld-link.com"
+      - "C:/Tools/kimi-code/bin/lld-link.exe"
+      - "C:/Tools/kimi-code/bin/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/lld-link"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Users\\Franc\\VulkanSDK\\1.3.296.0\\Bin"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\110\\Tools\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\ManagementStudio\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "c:\\Program Files (x86)\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\DTS\\Binn\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\Franc\\AppData\\Roaming\\npm"
+        - "C:\\Users\\Franc\\.dotnet\\tools"
+        - "C:\\Users\\Franc\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity IDE\\bin"
+        - "C:\\Users\\Franc\\bin"
+        - "C:\\MuOnline\\SRC ThangCuoi\\Ia"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\Franc\\.grok\\bin"
+        - "C:\\Users\\Franc\\.bun\\bin"
+        - "C:\\Tools\\kimi-code\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Kiro\\bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "link"
+    candidate_directories:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/"
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/Franc/AppData/Roaming/npm/"
+      - "C:/Users/Franc/.dotnet/tools/"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/"
+      - "C:/Users/Franc/bin/"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/Franc/.grok/bin/"
+      - "C:/Users/Franc/.bun/bin/"
+      - "C:/Tools/kimi-code/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/"
+    searched_directories:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/link.com"
+    found: "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/link.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Users\\Franc\\VulkanSDK\\1.3.296.0\\Bin"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\110\\Tools\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\ManagementStudio\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "c:\\Program Files (x86)\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\DTS\\Binn\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\Franc\\AppData\\Roaming\\npm"
+        - "C:\\Users\\Franc\\.dotnet\\tools"
+        - "C:\\Users\\Franc\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity IDE\\bin"
+        - "C:\\Users\\Franc\\bin"
+        - "C:\\MuOnline\\SRC ThangCuoi\\Ia"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\Franc\\.grok\\bin"
+        - "C:\\Users\\Franc\\.bun\\bin"
+        - "C:\\Tools\\kimi-code\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Kiro\\bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_MT"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "mt"
+    candidate_directories:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/"
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/Franc/AppData/Roaming/npm/"
+      - "C:/Users/Franc/.dotnet/tools/"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/"
+      - "C:/Users/Franc/bin/"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/Franc/.grok/bin/"
+      - "C:/Users/Franc/.bun/bin/"
+      - "C:/Tools/kimi-code/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/"
+    searched_directories:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/mt.com"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/mt.exe"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/mt"
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/mt.com"
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/mt.exe"
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/mt"
+      - "C:/Windows/System32/mt.com"
+      - "C:/Windows/System32/mt.exe"
+      - "C:/Windows/System32/mt"
+      - "C:/Windows/mt.com"
+      - "C:/Windows/mt.exe"
+      - "C:/Windows/mt"
+      - "C:/Windows/System32/wbem/mt.com"
+      - "C:/Windows/System32/wbem/mt.exe"
+      - "C:/Windows/System32/wbem/mt"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/mt"
+      - "C:/Windows/System32/OpenSSH/mt.com"
+      - "C:/Windows/System32/OpenSSH/mt.exe"
+      - "C:/Windows/System32/OpenSSH/mt"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/mt"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/mt.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/mt.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/mt"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/mt.com"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/mt.exe"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/mt"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/mt.com"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/mt.exe"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/mt"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/mt.com"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/mt.exe"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/mt"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/mt.com"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/mt.exe"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/mt"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/mt.com"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/mt.exe"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/mt"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/mt.com"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/mt.exe"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/mt"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/mt.com"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/mt.exe"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/mt"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/mt.com"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/mt.exe"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/mt"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/mt.com"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/mt.exe"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/mt"
+      - "C:/Program Files/nodejs/mt.com"
+      - "C:/Program Files/nodejs/mt.exe"
+      - "C:/Program Files/nodejs/mt"
+      - "C:/Program Files/dotnet/mt.com"
+      - "C:/Program Files/dotnet/mt.exe"
+      - "C:/Program Files/dotnet/mt"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/mt.com"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/mt.exe"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/mt"
+      - "C:/Program Files/Git/cmd/mt.com"
+      - "C:/Program Files/Git/cmd/mt.exe"
+      - "C:/Program Files/Git/cmd/mt"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/mt.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/mt.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/mt"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/mt.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/mt.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/mt"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/mt.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/mt.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/mt"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/mt.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/mt.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/mt"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/mt.com"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/mt.exe"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/mt"
+      - "C:/Users/Franc/AppData/Roaming/npm/mt.com"
+      - "C:/Users/Franc/AppData/Roaming/npm/mt.exe"
+      - "C:/Users/Franc/AppData/Roaming/npm/mt"
+      - "C:/Users/Franc/.dotnet/tools/mt.com"
+      - "C:/Users/Franc/.dotnet/tools/mt.exe"
+      - "C:/Users/Franc/.dotnet/tools/mt"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/mt.com"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/mt.exe"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/mt"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/mt.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/mt.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/mt"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/mt.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/mt.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/mt"
+      - "C:/Users/Franc/bin/mt.com"
+      - "C:/Users/Franc/bin/mt.exe"
+      - "C:/Users/Franc/bin/mt"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/mt.com"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/mt.exe"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/mt"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/mt.com"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/mt.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/mt"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/mt.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/mt.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/mt"
+      - "C:/Users/Franc/.grok/bin/mt.com"
+      - "C:/Users/Franc/.grok/bin/mt.exe"
+      - "C:/Users/Franc/.grok/bin/mt"
+      - "C:/Users/Franc/.bun/bin/mt.com"
+      - "C:/Users/Franc/.bun/bin/mt.exe"
+      - "C:/Users/Franc/.bun/bin/mt"
+      - "C:/Tools/kimi-code/bin/mt.com"
+      - "C:/Tools/kimi-code/bin/mt.exe"
+      - "C:/Tools/kimi-code/bin/mt"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/mt.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/mt.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/mt"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Users\\Franc\\VulkanSDK\\1.3.296.0\\Bin"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\110\\Tools\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\ManagementStudio\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "c:\\Program Files (x86)\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\DTS\\Binn\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\Franc\\AppData\\Roaming\\npm"
+        - "C:\\Users\\Franc\\.dotnet\\tools"
+        - "C:\\Users\\Franc\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity IDE\\bin"
+        - "C:\\Users\\Franc\\bin"
+        - "C:\\MuOnline\\SRC ThangCuoi\\Ia"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\Franc\\.grok\\bin"
+        - "C:\\Users\\Franc\\.bun\\bin"
+        - "C:\\Tools\\kimi-code\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Kiro\\bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lib"
+    candidate_directories:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/"
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/Franc/AppData/Roaming/npm/"
+      - "C:/Users/Franc/.dotnet/tools/"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/"
+      - "C:/Users/Franc/bin/"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/Franc/.grok/bin/"
+      - "C:/Users/Franc/.bun/bin/"
+      - "C:/Tools/kimi-code/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/"
+    searched_directories:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/lib.com"
+    found: "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/lib.exe"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Users\\Franc\\VulkanSDK\\1.3.296.0\\Bin"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\110\\Tools\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\ManagementStudio\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "c:\\Program Files (x86)\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\DTS\\Binn\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\Franc\\AppData\\Roaming\\npm"
+        - "C:\\Users\\Franc\\.dotnet\\tools"
+        - "C:\\Users\\Franc\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity IDE\\bin"
+        - "C:\\Users\\Franc\\bin"
+        - "C:\\MuOnline\\SRC ThangCuoi\\Ia"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\Franc\\.grok\\bin"
+        - "C:\\Users\\Franc\\.bun\\bin"
+        - "C:\\Tools\\kimi-code\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Kiro\\bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/"
+    found: "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "C:\\Users\\Franc\\VulkanSDK\\1.3.296.0\\Bin"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\110\\Tools\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\ManagementStudio\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "c:\\Program Files (x86)\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\DTS\\Binn\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\Franc\\AppData\\Roaming\\npm"
+        - "C:\\Users\\Franc\\.dotnet\\tools"
+        - "C:\\Users\\Franc\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity IDE\\bin"
+        - "C:\\Users\\Franc\\bin"
+        - "C:\\MuOnline\\SRC ThangCuoi\\Ia"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\Franc\\.grok\\bin"
+        - "C:\\Users\\Franc\\.bun\\bin"
+        - "C:\\Tools\\kimi-code\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Kiro\\bin"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler:  
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      Vers├úo do MSBuild 18.8.2+ce25c0108 para .NET Framework
+      Compila├º├úo de 08/08/2026 23:19:09 iniciada.
+      
+      Projeto "G:\\Elion\\000000\\build\\CMakeFiles\\4.3.1-msvc1\\CompilerIdCXX\\CompilerIdCXX.vcxproj" no n├│ 1 (destinos padr├úo).
+      PrepareForBuild:
+        Criando o diret├│rio "Debug\\".
+        A sa├¡da estruturada est├í habilitada. A formata├º├úo do diagn├│stico do compilador refletir├í a hierarquia de erros. Consulte https://aka.ms/cpp/structured-output para obter mais detalhes.
+        Criando o diret├│rio "Debug\\CompilerIdCXX.tlog\\".
+      InitializeBuildStatus:
+        Criando "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild" porque "AlwaysCreate" foi especificado.
+        Tocando "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild".
+      VcpkgTripletSelection:
+        Using triplet "x64-windows" from "G:\\vcpkg\\installed\\x64-windows\\"
+        Using normalized configuration "Release"
+      ClCompile:
+        C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\HostX64\\x64\\CL.exe /c /I"G:\\vcpkg\\installed\\x64-windows\\include" /nologo /W0 /WX- /diagnostics:column /Od /D _MBCS /Gm- /EHsc /RTC1 /MDd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Zc:inline /Fo"Debug\\\\" /Fd"Debug\\vc145.pdb" /external:W0 /Gd /TP /FC /errorReport:queue CMakeCXXCompilerId.cpp
+        CMakeCXXCompilerId.cpp
+      Link:
+        C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\HostX64\\x64\\link.exe /ERRORREPORT:QUEUE /OUT:".\\CompilerIdCXX.exe" /INCREMENTAL:NO /NOLOGO /LIBPATH:"G:\\vcpkg\\installed\\x64-windows\\lib" /LIBPATH:"G:\\vcpkg\\installed\\x64-windows\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib "G:\\vcpkg\\installed\\x64-windows\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /PDB:".\\CompilerIdCXX.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:".\\CompilerIdCXX.lib" /MACHINE:X64 Debug\\CMakeCXXCompilerId.obj
+        CompilerIdCXX.vcxproj -> G:\\Elion\\000000\\build\\CMakeFiles\\4.3.1-msvc1\\CompilerIdCXX\\CompilerIdCXX.exe
+      AppLocalFromInstalled:
+        "G:\\vcpkg\\vcpkg.exe" z-applocal --target-binary="G:\\Elion\\000000\\build\\CMakeFiles\\4.3.1-msvc1\\CompilerIdCXX\\CompilerIdCXX.exe" --installed-bin-dir="G:\\vcpkg\\installed\\x64-windows\\bin" --tlog-file="Debug\\CompilerIdCXX.tlog\\CompilerIdCXX.write.1u.tlog" --copied-files-log="Debug\\vcpkg.applocal.log"
+      PostBuildEvent:
+        for %%i in (cl.exe) do @echo CMAKE_CXX_COMPILER=%%~$PATH:i
+        :VCEnd
+        CMAKE_CXX_COMPILER=C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\cl.exe
+      FinalizeBuildStatus:
+        Excluindo o arquivo "Debug\\CompilerIdCXX.tlog\\unsuccessfulbuild".
+        Tocando "Debug\\CompilerIdCXX.tlog\\CompilerIdCXX.lastbuildstate".
+      Projeto de compila├º├úo pronto "G:\\Elion\\000000\\build\\CMakeFiles\\4.3.1-msvc1\\CompilerIdCXX\\CompilerIdCXX.vcxproj" (destinos padr├úo).
+      
+      Compila├º├úo com ├¬xito.
+          0 Aviso(s)
+          0 Erro(s)
+      
+      Tempo Decorrido 00:00:01.06
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.exe"
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "CompilerIdCXX.vcxproj"
+      
+      The CXX compiler identification is MSVC, found in:
+        G:/Elion/000000/build/CMakeFiles/4.3.1-msvc1/CompilerIdCXX/CompilerIdCXX.exe
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:37 (find_program)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:65 (__resolve_tool_path)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:104 (__resolve_linker_path)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "_CMAKE_TOOL_WITH_PATH"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "lld-link"
+    candidate_directories:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/"
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/Franc/AppData/Roaming/npm/"
+      - "C:/Users/Franc/.dotnet/tools/"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/"
+      - "C:/Users/Franc/bin/"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/Franc/.grok/bin/"
+      - "C:/Users/Franc/.bun/bin/"
+      - "C:/Tools/kimi-code/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/"
+    searched_directories:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/lld-link.com"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/lld-link.exe"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/lld-link"
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/lld-link.com"
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/lld-link.exe"
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/lld-link"
+      - "C:/Windows/System32/lld-link.com"
+      - "C:/Windows/System32/lld-link.exe"
+      - "C:/Windows/System32/lld-link"
+      - "C:/Windows/lld-link.com"
+      - "C:/Windows/lld-link.exe"
+      - "C:/Windows/lld-link"
+      - "C:/Windows/System32/wbem/lld-link.com"
+      - "C:/Windows/System32/wbem/lld-link.exe"
+      - "C:/Windows/System32/wbem/lld-link"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/lld-link"
+      - "C:/Windows/System32/OpenSSH/lld-link.com"
+      - "C:/Windows/System32/OpenSSH/lld-link.exe"
+      - "C:/Windows/System32/OpenSSH/lld-link"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/lld-link"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/lld-link.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/lld-link.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/lld-link"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/lld-link.com"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/lld-link.exe"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/lld-link"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/lld-link.com"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/lld-link.exe"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/lld-link"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/lld-link.com"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/lld-link.exe"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/lld-link"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/lld-link.com"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/lld-link.exe"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/lld-link"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/lld-link.com"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/lld-link.exe"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/lld-link"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/lld-link.com"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/lld-link.exe"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/lld-link"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/lld-link.com"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/lld-link.exe"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/lld-link"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/lld-link.com"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/lld-link.exe"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/lld-link"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/lld-link.com"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/lld-link.exe"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/lld-link"
+      - "C:/Program Files/nodejs/lld-link.com"
+      - "C:/Program Files/nodejs/lld-link.exe"
+      - "C:/Program Files/nodejs/lld-link"
+      - "C:/Program Files/dotnet/lld-link.com"
+      - "C:/Program Files/dotnet/lld-link.exe"
+      - "C:/Program Files/dotnet/lld-link"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lld-link.com"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lld-link.exe"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/lld-link"
+      - "C:/Program Files/Git/cmd/lld-link.com"
+      - "C:/Program Files/Git/cmd/lld-link.exe"
+      - "C:/Program Files/Git/cmd/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/lld-link"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/lld-link"
+      - "C:/Users/Franc/AppData/Roaming/npm/lld-link.com"
+      - "C:/Users/Franc/AppData/Roaming/npm/lld-link.exe"
+      - "C:/Users/Franc/AppData/Roaming/npm/lld-link"
+      - "C:/Users/Franc/.dotnet/tools/lld-link.com"
+      - "C:/Users/Franc/.dotnet/tools/lld-link.exe"
+      - "C:/Users/Franc/.dotnet/tools/lld-link"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/lld-link"
+      - "C:/Users/Franc/bin/lld-link.com"
+      - "C:/Users/Franc/bin/lld-link.exe"
+      - "C:/Users/Franc/bin/lld-link"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/lld-link.com"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/lld-link.exe"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/lld-link"
+      - "C:/Users/Franc/.grok/bin/lld-link.com"
+      - "C:/Users/Franc/.grok/bin/lld-link.exe"
+      - "C:/Users/Franc/.grok/bin/lld-link"
+      - "C:/Users/Franc/.bun/bin/lld-link.com"
+      - "C:/Users/Franc/.bun/bin/lld-link.exe"
+      - "C:/Users/Franc/.bun/bin/lld-link"
+      - "C:/Tools/kimi-code/bin/lld-link.com"
+      - "C:/Tools/kimi-code/bin/lld-link.exe"
+      - "C:/Tools/kimi-code/bin/lld-link"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/lld-link.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/lld-link.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/lld-link"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Users\\Franc\\VulkanSDK\\1.3.296.0\\Bin"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\110\\Tools\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\ManagementStudio\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "c:\\Program Files (x86)\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\DTS\\Binn\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\Franc\\AppData\\Roaming\\npm"
+        - "C:\\Users\\Franc\\.dotnet\\tools"
+        - "C:\\Users\\Franc\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity IDE\\bin"
+        - "C:\\Users\\Franc\\bin"
+        - "C:\\MuOnline\\SRC ThangCuoi\\Ia"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\Franc\\.grok\\bin"
+        - "C:\\Users\\Franc\\.bun\\bin"
+        - "C:\\Tools\\kimi-code\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Kiro\\bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineRCCompiler.cmake:40 (find_program)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Platform/Windows-MSVC.cmake:596 (enable_language)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Platform/Windows-MSVC.cmake:569 (__windows_compiler_msvc_enable_rc)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Platform/Windows-MSVC-C.cmake:5 (__windows_compiler_msvc)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeCInformation.cmake:48 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_RC_COMPILER"
+    description: "RC compiler"
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "rc"
+    candidate_directories:
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/"
+      - "C:/Windows/System32/"
+      - "C:/Windows/"
+      - "C:/Windows/System32/wbem/"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/"
+      - "C:/Windows/System32/OpenSSH/"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/"
+      - "C:/Program Files/nodejs/"
+      - "C:/Program Files/dotnet/"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/"
+      - "C:/Program Files/Git/cmd/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/"
+      - "C:/Users/Franc/AppData/Roaming/npm/"
+      - "C:/Users/Franc/.dotnet/tools/"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/"
+      - "C:/Users/Franc/bin/"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/"
+      - "C:/Users/Franc/.grok/bin/"
+      - "C:/Users/Franc/.bun/bin/"
+      - "C:/Tools/kimi-code/bin/"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/"
+      - "C:/Program Files/bin/"
+      - "C:/Program Files/sbin/"
+      - "C:/Program Files/"
+      - "C:/Program Files (x86)/bin/"
+      - "C:/Program Files (x86)/sbin/"
+      - "C:/Program Files (x86)/"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/sbin/"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/"
+      - "C:/Program Files (x86)/ElionGameServer/bin/"
+      - "C:/Program Files (x86)/ElionGameServer/sbin/"
+      - "C:/Program Files (x86)/ElionGameServer/"
+    searched_directories:
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/rc.com"
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/rc.exe"
+      - "C:/Users/Franc/VulkanSDK/1.3.296.0/Bin/rc"
+      - "C:/Windows/System32/rc.com"
+      - "C:/Windows/System32/rc.exe"
+      - "C:/Windows/System32/rc"
+      - "C:/Windows/rc.com"
+      - "C:/Windows/rc.exe"
+      - "C:/Windows/rc"
+      - "C:/Windows/System32/wbem/rc.com"
+      - "C:/Windows/System32/wbem/rc.exe"
+      - "C:/Windows/System32/wbem/rc"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/rc.com"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/rc.exe"
+      - "C:/Windows/System32/WindowsPowerShell/v1.0/rc"
+      - "C:/Windows/System32/OpenSSH/rc.com"
+      - "C:/Windows/System32/OpenSSH/rc.exe"
+      - "C:/Windows/System32/OpenSSH/rc"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/rc.com"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/rc.exe"
+      - "C:/Program Files (x86)/NVIDIA Corporation/PhysX/Common/rc"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/rc.com"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/rc.exe"
+      - "C:/Program Files/NVIDIA Corporation/NVIDIA app/NvDLISR/rc"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/rc.com"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/rc.exe"
+      - "C:/Program Files/Microsoft SQL Server/Client SDK/ODBC/110/Tools/Binn/rc"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/rc.com"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/rc.exe"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/rc"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/rc.com"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/rc.exe"
+      - "C:/Program Files/Microsoft SQL Server/120/Tools/Binn/rc"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/rc.com"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/rc.exe"
+      - "C:/Program Files/Microsoft SQL Server/120/DTS/Binn/rc"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/rc.com"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/rc.exe"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/Tools/Binn/ManagementStudio/rc"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/rc.com"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/rc.exe"
+      - "C:/Program Files (x86)/Microsoft SQL Server/120/DTS/Binn/rc"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/rc.com"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/rc.exe"
+      - "C:/Program Files (x86)/Microsoft SQL Server/100/Tools/Binn/rc"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/rc.com"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/rc.exe"
+      - "C:/Program Files/Microsoft SQL Server/100/Tools/Binn/rc"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/rc.com"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/rc.exe"
+      - "C:/Program Files/Microsoft SQL Server/100/DTS/Binn/rc"
+      - "C:/Program Files/nodejs/rc.com"
+      - "C:/Program Files/nodejs/rc.exe"
+      - "C:/Program Files/nodejs/rc"
+      - "C:/Program Files/dotnet/rc.com"
+      - "C:/Program Files/dotnet/rc.exe"
+      - "C:/Program Files/dotnet/rc"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/rc.com"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/rc.exe"
+      - "C:/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit/rc"
+      - "C:/Program Files/Git/cmd/rc.com"
+      - "C:/Program Files/Git/cmd/rc.exe"
+      - "C:/Program Files/Git/cmd/rc"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/rc.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/rc.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/Scripts/rc"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/rc.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/rc.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python310/rc"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/rc.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/rc.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/Scripts/rc"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/rc.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/rc.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Python/Python312/rc"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/rc.com"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/rc.exe"
+      - "C:/Users/Franc/AppData/Local/Microsoft/WindowsApps/rc"
+      - "C:/Users/Franc/AppData/Roaming/npm/rc.com"
+      - "C:/Users/Franc/AppData/Roaming/npm/rc.exe"
+      - "C:/Users/Franc/AppData/Roaming/npm/rc"
+      - "C:/Users/Franc/.dotnet/tools/rc.com"
+      - "C:/Users/Franc/.dotnet/tools/rc.exe"
+      - "C:/Users/Franc/.dotnet/tools/rc"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/rc.com"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/rc.exe"
+      - "C:/Users/Franc/AppData/Local/GitHubDesktop/bin/rc"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/rc.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/rc.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity/bin/rc"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/rc.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/rc.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Antigravity IDE/bin/rc"
+      - "C:/Users/Franc/bin/rc.com"
+      - "C:/Users/Franc/bin/rc.exe"
+      - "C:/Users/Franc/bin/rc"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/rc.com"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/rc.exe"
+      - "C:/MuOnline/SRC ThangCuoi/Ia/rc"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/rc.com"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/rc.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/cursor/resources/app/bin/rc"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/rc.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/rc.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Microsoft VS Code/bin/rc"
+      - "C:/Users/Franc/.grok/bin/rc.com"
+      - "C:/Users/Franc/.grok/bin/rc.exe"
+      - "C:/Users/Franc/.grok/bin/rc"
+      - "C:/Users/Franc/.bun/bin/rc.com"
+      - "C:/Users/Franc/.bun/bin/rc.exe"
+      - "C:/Users/Franc/.bun/bin/rc"
+      - "C:/Tools/kimi-code/bin/rc.com"
+      - "C:/Tools/kimi-code/bin/rc.exe"
+      - "C:/Tools/kimi-code/bin/rc"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/rc.com"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/rc.exe"
+      - "C:/Users/Franc/AppData/Local/Programs/Kiro/bin/rc"
+      - "C:/Program Files/bin/rc.com"
+      - "C:/Program Files/bin/rc.exe"
+      - "C:/Program Files/bin/rc"
+      - "C:/Program Files/sbin/rc.com"
+      - "C:/Program Files/sbin/rc.exe"
+      - "C:/Program Files/sbin/rc"
+      - "C:/Program Files/rc.com"
+      - "C:/Program Files/rc.exe"
+      - "C:/Program Files/rc"
+      - "C:/Program Files (x86)/bin/rc.com"
+      - "C:/Program Files (x86)/bin/rc.exe"
+      - "C:/Program Files (x86)/bin/rc"
+      - "C:/Program Files (x86)/sbin/rc.com"
+      - "C:/Program Files (x86)/sbin/rc.exe"
+      - "C:/Program Files (x86)/sbin/rc"
+      - "C:/Program Files (x86)/rc.com"
+      - "C:/Program Files (x86)/rc.exe"
+      - "C:/Program Files (x86)/rc"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/rc.com"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/rc.exe"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/rc"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/sbin/rc.com"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/sbin/rc.exe"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/sbin/rc"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/rc.com"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/rc.exe"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/rc"
+      - "C:/Program Files (x86)/ElionGameServer/bin/rc.com"
+      - "C:/Program Files (x86)/ElionGameServer/bin/rc.exe"
+      - "C:/Program Files (x86)/ElionGameServer/bin/rc"
+      - "C:/Program Files (x86)/ElionGameServer/sbin/rc.com"
+      - "C:/Program Files (x86)/ElionGameServer/sbin/rc.exe"
+      - "C:/Program Files (x86)/ElionGameServer/sbin/rc"
+      - "C:/Program Files (x86)/ElionGameServer/rc.com"
+      - "C:/Program Files (x86)/ElionGameServer/rc.exe"
+      - "C:/Program Files (x86)/ElionGameServer/rc"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "C:\\Users\\Franc\\VulkanSDK\\1.3.296.0\\Bin"
+        - "C:\\Windows\\system32"
+        - "C:\\Windows"
+        - "C:\\Windows\\System32\\Wbem"
+        - "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\"
+        - "C:\\Windows\\System32\\OpenSSH\\"
+        - "C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common"
+        - "C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR"
+        - "C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\110\\Tools\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\Tools\\Binn\\"
+        - "C:\\Program Files\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\Tools\\Binn\\ManagementStudio\\"
+        - "C:\\Program Files (x86)\\Microsoft SQL Server\\120\\DTS\\Binn\\"
+        - "c:\\Program Files (x86)\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\Tools\\Binn\\"
+        - "c:\\Program Files\\Microsoft SQL Server\\100\\DTS\\Binn\\"
+        - "C:\\Program Files\\nodejs\\"
+        - "C:\\Program Files\\dotnet\\"
+        - "C:\\Program Files (x86)\\Windows Kits\\10\\Windows Performance Toolkit\\"
+        - "C:\\Program Files\\Git\\cmd"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python310\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Python\\Python312\\"
+        - "C:\\Users\\Franc\\AppData\\Local\\Microsoft\\WindowsApps"
+        - "C:\\Users\\Franc\\AppData\\Roaming\\npm"
+        - "C:\\Users\\Franc\\.dotnet\\tools"
+        - "C:\\Users\\Franc\\AppData\\Local\\GitHubDesktop\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Antigravity IDE\\bin"
+        - "C:\\Users\\Franc\\bin"
+        - "C:\\MuOnline\\SRC ThangCuoi\\Ia"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Microsoft VS Code\\bin"
+        - "C:\\Users\\Franc\\.grok\\bin"
+        - "C:\\Users\\Franc\\.bun\\bin"
+        - "C:\\Tools\\kimi-code\\bin"
+        - "C:\\Users\\Franc\\AppData\\Local\\Programs\\Kiro\\bin"
+      CMAKE_INSTALL_PREFIX: "C:/Program Files (x86)/ElionGameServer"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "C:/Program Files"
+        - "C:/Program Files (x86)"
+        - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake"
+        - "C:/Program Files (x86)/ElionGameServer"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerABI.cmake:83 (try_compile)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "G:/Elion/000000/build/CMakeFiles/CMakeScratch/TryCompile-knrc2y"
+      binary: "G:/Elion/000000/build/CMakeFiles/CMakeScratch/TryCompile-knrc2y"
+    cmakeVariables:
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_C_FLAGS: "/DWIN32 /D_WINDOWS /W3"
+      CMAKE_C_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: 'G:/Elion/000000/build/CMakeFiles/CMakeScratch/TryCompile-knrc2y'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/18/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_142ab.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=18.0 /v:n
+        Vers├úo do MSBuild 18.8.2+ce25c0108 para .NET Framework
+        Compila├º├úo de 08/08/2026 23:19:11 iniciada.
+        
+        Projeto "G:\\Elion\\000000\\build\\CMakeFiles\\CMakeScratch\\TryCompile-knrc2y\\cmTC_142ab.vcxproj" no n├│ 1 (destinos padr├úo).
+        PrepareForBuild:
+          A sa├¡da estruturada est├í habilitada. A formata├º├úo do diagn├│stico do compilador refletir├í a hierarquia de erros. Consulte https://aka.ms/cpp/structured-output para obter mais detalhes.
+          Criando o diret├│rio "G:\\Elion\\000000\\build\\CMakeFiles\\CMakeScratch\\TryCompile-knrc2y\\Debug\\".
+          Criando o diret├│rio "cmTC_142ab.dir\\Debug\\cmTC_142ab.tlog\\".
+        InitializeBuildStatus:
+          Criando "cmTC_142ab.dir\\Debug\\cmTC_142ab.tlog\\unsuccessfulbuild" porque "AlwaysCreate" foi especificado.
+          Tocando "cmTC_142ab.dir\\Debug\\cmTC_142ab.tlog\\unsuccessfulbuild".
+        VcpkgTripletSelection:
+          Using triplet "x64-windows" from "G:\\vcpkg\\installed\\x64-windows\\"
+          Using normalized configuration "Debug"
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\HostX64\\x64\\CL.exe /c /I"G:\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /Fo"cmTC_142ab.dir\\Debug\\\\" /Fd"cmTC_142ab.dir\\Debug\\vc145.pdb" /external:W3 /TC /errorReport:queue "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\share\\cmake-4.3\\Modules\\CMakeCCompilerABI.c"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36252 for x64
+          Copyright (C) Microsoft Corporation. Todos os direitos reservados.
+          cl /c /I"G:\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /RTC1 /MDd /Fo"cmTC_142ab.dir\\Debug\\\\" /Fd"cmTC_142ab.dir\\Debug\\vc145.pdb" /external:W3 /TC /errorReport:queue "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\share\\cmake-4.3\\Modules\\CMakeCCompilerABI.c"
+          CMakeCCompilerABI.c
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\HostX64\\x64\\link.exe /OUT:"G:\\Elion\\000000\\build\\CMakeFiles\\CMakeScratch\\TryCompile-knrc2y\\Debug\\cmTC_142ab.exe" /INCREMENTAL /ILK:"cmTC_142ab.dir\\Debug\\cmTC_142ab.ilk" /NOLOGO /LIBPATH:"G:\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"G:\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "G:\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"G:/Elion/000000/build/CMakeFiles/CMakeScratch/TryCompile-knrc2y/Debug/cmTC_142ab.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"G:/Elion/000000/build/CMakeFiles/CMakeScratch/TryCompile-knrc2y/Debug/cmTC_142ab.lib" /MACHINE:X64  /machine:x64 cmTC_142ab.dir\\Debug\\CMakeCCompilerABI.obj
+          cmTC_142ab.vcxproj -> G:\\Elion\\000000\\build\\CMakeFiles\\CMakeScratch\\TryCompile-knrc2y\\Debug\\cmTC_142ab.exe
+        AppLocalFromInstalled:
+          "G:\\vcpkg\\vcpkg.exe" z-applocal --target-binary="G:\\Elion\\000000\\build\\CMakeFiles\\CMakeScratch\\TryCompile-knrc2y\\Debug\\cmTC_142ab.exe" --installed-bin-dir="G:\\vcpkg\\installed\\x64-windows\\debug\\bin" --tlog-file="cmTC_142ab.dir\\Debug\\cmTC_142ab.tlog\\cmTC_142ab.write.1u.tlog" --copied-files-log="cmTC_142ab.dir\\Debug\\vcpkg.applocal.log"
+        FinalizeBuildStatus:
+          Excluindo o arquivo "cmTC_142ab.dir\\Debug\\cmTC_142ab.tlog\\unsuccessfulbuild".
+          Tocando "cmTC_142ab.dir\\Debug\\cmTC_142ab.tlog\\cmTC_142ab.lastbuildstate".
+        Projeto de compila├º├úo pronto "G:\\Elion\\000000\\build\\CMakeFiles\\CMakeScratch\\TryCompile-knrc2y\\cmTC_142ab.vcxproj" (destinos padr├úo).
+        
+        Compila├º├úo com ├¬xito.
+            0 Aviso(s)
+            0 Erro(s)
+        
+        Tempo Decorrido 00:00:02.04
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerABI.cmake:253 (message)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?))("|,| |$)]
+        linker tool for 'C': C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/HostX64/x64/link.exe
+        implicit libs: []
+        implicit objs: []
+        implicit dirs: []
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Internal/CMakeDetermineLinkerId.cmake:38 (message)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerABI.cmake:299 (cmake_determine_linker_id)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Running the C compiler's linker: "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/HostX64/x64/link.exe" "-v"
+      Microsoft (R) Incremental Linker Version 14.51.36252.0
+      Copyright (C) Microsoft Corporation.  All rights reserved.
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerABI.cmake:83 (try_compile)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "G:/Elion/000000/build/CMakeFiles/CMakeScratch/TryCompile-eisdu5"
+      binary: "G:/Elion/000000/build/CMakeFiles/CMakeScratch/TryCompile-eisdu5"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /W3 /GR /EHsc"
+      CMAKE_CXX_FLAGS_DEBUG: "/MDd /Zi /Ob0 /Od /RTC1"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: "/machine:x64"
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: 'G:/Elion/000000/build/CMakeFiles/CMakeScratch/TryCompile-eisdu5'
+        
+        Run Build Command(s): "C:/Program Files/Microsoft Visual Studio/18/Community/MSBuild/Current/Bin/amd64/MSBuild.exe" cmTC_9b1ec.vcxproj /p:Configuration=Debug /p:Platform=x64 /p:VisualStudioVersion=18.0 /v:n
+        Vers├úo do MSBuild 18.8.2+ce25c0108 para .NET Framework
+        Compila├º├úo de 08/08/2026 23:19:14 iniciada.
+        
+        Projeto "G:\\Elion\\000000\\build\\CMakeFiles\\CMakeScratch\\TryCompile-eisdu5\\cmTC_9b1ec.vcxproj" no n├│ 1 (destinos padr├úo).
+        PrepareForBuild:
+          A sa├¡da estruturada est├í habilitada. A formata├º├úo do diagn├│stico do compilador refletir├í a hierarquia de erros. Consulte https://aka.ms/cpp/structured-output para obter mais detalhes.
+          Criando o diret├│rio "G:\\Elion\\000000\\build\\CMakeFiles\\CMakeScratch\\TryCompile-eisdu5\\Debug\\".
+          Criando o diret├│rio "cmTC_9b1ec.dir\\Debug\\cmTC_9b1ec.tlog\\".
+        InitializeBuildStatus:
+          Criando "cmTC_9b1ec.dir\\Debug\\cmTC_9b1ec.tlog\\unsuccessfulbuild" porque "AlwaysCreate" foi especificado.
+          Tocando "cmTC_9b1ec.dir\\Debug\\cmTC_9b1ec.tlog\\unsuccessfulbuild".
+        VcpkgTripletSelection:
+          Using triplet "x64-windows" from "G:\\vcpkg\\installed\\x64-windows\\"
+          Using normalized configuration "Debug"
+        ClCompile:
+          C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\HostX64\\x64\\CL.exe /c /I"G:\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GR /Fo"cmTC_9b1ec.dir\\Debug\\\\" /Fd"cmTC_9b1ec.dir\\Debug\\vc145.pdb" /external:W3 /TP /errorReport:queue "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\share\\cmake-4.3\\Modules\\CMakeCXXCompilerABI.cpp"
+          Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36252 for x64
+          Copyright (C) Microsoft Corporation. Todos os direitos reservados.
+          cl /c /I"G:\\vcpkg\\installed\\x64-windows\\include" /Zi /W3 /WX- /diagnostics:column /Od /Ob0 /D _MBCS /D WIN32 /D _WINDOWS /D _MBCS /D "CMAKE_INTDIR=\\"Debug\\"" /EHsc /RTC1 /MDd /GR /Fo"cmTC_9b1ec.dir\\Debug\\\\" /Fd"cmTC_9b1ec.dir\\Debug\\vc145.pdb" /external:W3 /TP /errorReport:queue "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\share\\cmake-4.3\\Modules\\CMakeCXXCompilerABI.cpp"
+          CMakeCXXCompilerABI.cpp
+        Link:
+          C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\HostX64\\x64\\link.exe /OUT:"G:\\Elion\\000000\\build\\CMakeFiles\\CMakeScratch\\TryCompile-eisdu5\\Debug\\cmTC_9b1ec.exe" /INCREMENTAL /ILK:"cmTC_9b1ec.dir\\Debug\\cmTC_9b1ec.ilk" /NOLOGO /LIBPATH:"G:\\vcpkg\\installed\\x64-windows\\debug\\lib" /LIBPATH:"G:\\vcpkg\\installed\\x64-windows\\debug\\lib\\manual-link" kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib "G:\\vcpkg\\installed\\x64-windows\\debug\\lib\\*.lib" /MANIFEST /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /manifest:embed /DEBUG /PDB:"G:/Elion/000000/build/CMakeFiles/CMakeScratch/TryCompile-eisdu5/Debug/cmTC_9b1ec.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /IMPLIB:"G:/Elion/000000/build/CMakeFiles/CMakeScratch/TryCompile-eisdu5/Debug/cmTC_9b1ec.lib" /MACHINE:X64  /machine:x64 cmTC_9b1ec.dir\\Debug\\CMakeCXXCompilerABI.obj
+          cmTC_9b1ec.vcxproj -> G:\\Elion\\000000\\build\\CMakeFiles\\CMakeScratch\\TryCompile-eisdu5\\Debug\\cmTC_9b1ec.exe
+        AppLocalFromInstalled:
+          "G:\\vcpkg\\vcpkg.exe" z-applocal --target-binary="G:\\Elion\\000000\\build\\CMakeFiles\\CMakeScratch\\TryCompile-eisdu5\\Debug\\cmTC_9b1ec.exe" --installed-bin-dir="G:\\vcpkg\\installed\\x64-windows\\debug\\bin" --tlog-file="cmTC_9b1ec.dir\\Debug\\cmTC_9b1ec.tlog\\cmTC_9b1ec.write.1u.tlog" --copied-files-log="cmTC_9b1ec.dir\\Debug\\vcpkg.applocal.log"
+        FinalizeBuildStatus:
+          Excluindo o arquivo "cmTC_9b1ec.dir\\Debug\\cmTC_9b1ec.tlog\\unsuccessfulbuild".
+          Tocando "cmTC_9b1ec.dir\\Debug\\cmTC_9b1ec.tlog\\cmTC_9b1ec.lastbuildstate".
+        Projeto de compila├º├úo pronto "G:\\Elion\\000000\\build\\CMakeFiles\\CMakeScratch\\TryCompile-eisdu5\\cmTC_9b1ec.vcxproj" (destinos padr├úo).
+        
+        Compila├º├úo com ├¬xito.
+            0 Aviso(s)
+            0 Erro(s)
+        
+        Tempo Decorrido 00:00:01.01
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerABI.cmake:253 (message)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?))("|,| |$)]
+        linker tool for 'CXX': C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/HostX64/x64/link.exe
+        implicit libs: []
+        implicit objs: []
+        implicit dirs: []
+        implicit fwks: []
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/Internal/CMakeDetermineLinkerId.cmake:38 (message)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeDetermineCompilerABI.cmake:299 (cmake_determine_linker_id)"
+      - "C:/Program Files/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/share/cmake-4.3/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Running the CXX compiler's linker: "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/HostX64/x64/link.exe" "-v"
+      Microsoft (R) Incremental Linker Version 14.51.36252.0
+      Copyright (C) Microsoft Corporation.  All rights reserved.
+...
