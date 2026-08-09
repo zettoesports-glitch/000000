@@ -1,6 +1,11 @@
+// ElionGameServer.cpp — VERSAO ATUALIZADA
 #include "ElionGameServer.h"
 #include "../Protocol/PacketParser.h"
-
+#include "../Protocol/ElionResponseBuilder.h"
+#include "ElionUserManager.h"
+#include "ElionJoinServerClient.h"
+#include "ElionDataServerClient.h"
+#include "ElionEventHook.h"
 #include <iostream>
 #include <cstring>
 #include <thread>
@@ -8,7 +13,6 @@
 
 using namespace ElionPackets;
 
-// g_GameServerKey (56 bytes) - confirmed from client source
 static const mu_uint8 g_GameServerKey[ElionBlowfish::KeyLength] = {
 	0xb7, 0xee, 0xeb, 0x23, 0x2b, 0xee, 0xff, 0xf0, 0x42, 0x35, 0x3f, 0x9e,
 	0xdc, 0xa8, 0x74, 0xd1, 0xf8, 0x61, 0x78, 0xfa, 0x2f, 0xd1, 0xb2, 0x4a,
@@ -16,6 +20,9 @@ static const mu_uint8 g_GameServerKey[ElionBlowfish::KeyLength] = {
 	0x6f, 0x90, 0x70, 0x17, 0xd2, 0xce, 0xf5, 0xd3, 0xe4, 0x00, 0x80, 0x21,
 	0x97, 0xef, 0x73, 0xcc, 0xc2, 0x4c, 0xb3, 0x7c,
 };
+
+// Instancia global
+ElionGameServer g_ElionServer;
 
 ElionGameServer::ElionGameServer()
 	: m_crypt(nullptr)
@@ -67,6 +74,10 @@ bool ElionGameServer::Start(uint16_t port)
 		return false;
 	}
 
+	// Conectar nos servidores MGM (ajustar IPs/portas conforme seu setup)
+	g_ElionJoinServer.Connect("127.0.0.1", 55970);
+	g_ElionDataServer.Connect("127.0.0.1", 55960);
+
 	m_running = true;
 	std::cout << "Elion GameServer started on port " << port << std::endl;
 	return true;
@@ -89,6 +100,9 @@ void ElionGameServer::Stop()
 		closesocket(m_listenSocket);
 		m_listenSocket = INVALID_SOCKET;
 	}
+
+	g_ElionJoinServer.Disconnect();
+	g_ElionDataServer.Disconnect();
 }
 
 void ElionGameServer::AcceptClients()
@@ -98,10 +112,7 @@ void ElionGameServer::AcceptClients()
 		SOCKET clientSocket = accept(m_listenSocket, nullptr, nullptr);
 		if (clientSocket == INVALID_SOCKET)
 		{
-			if (m_running)
-			{
-				std::cout << "Accept failed" << std::endl;
-			}
+			if (m_running) std::cout << "Accept failed" << std::endl;
 			break;
 		}
 
@@ -112,7 +123,6 @@ void ElionGameServer::AcceptClients()
 		}
 
 		std::cout << "Client connected" << std::endl;
-
 		std::thread([this, clientSocket]() { HandleClient(clientSocket); }).detach();
 	}
 }
@@ -124,28 +134,18 @@ void ElionGameServer::HandleClient(SOCKET clientSocket)
 	while (m_running)
 	{
 		int nrecv = recv(clientSocket, reinterpret_cast<char *>(buffer), sizeof(buffer), 0);
-		if (nrecv <= 0)
-		{
-			break;
-		}
+		if (nrecv <= 0) break;
 
 		Session *session = nullptr;
 		{
 			std::lock_guard<std::mutex> lock(m_mutex);
 			auto it = m_sessions.find(clientSocket);
-			if (it != m_sessions.end())
-			{
-				session = &it->second;
-			}
+			if (it != m_sessions.end()) session = &it->second;
 		}
-		if (session == nullptr)
-		{
-			break;
-		}
+		if (session == nullptr) break;
 
 		session->recvBuffer.insert(session->recvBuffer.end(), buffer, buffer + nrecv);
 
-		// Consume complete frames: [u32 Size][encrypted payload of Size-4]
 		bool progress = true;
 		while (progress && session->recvBuffer.size() >= 4)
 		{
@@ -181,12 +181,18 @@ void ElionGameServer::HandleClient(SOCKET clientSocket)
 		}
 	}
 
+	// Cleanup
 	{
 		std::lock_guard<std::mutex> lock(m_mutex);
 		auto it = std::find(m_clients.begin(), m_clients.end(), clientSocket);
-		if (it != m_clients.end())
+		if (it != m_clients.end()) m_clients.erase(it);
+
+		// Remove do MGM tambem
+		auto sit = m_sessions.find(clientSocket);
+		if (sit != m_sessions.end() && sit->second.aIndex >= 0)
 		{
-			m_clients.erase(it);
+			g_ElionUserManager.RemoveUser(clientSocket);
+			ElionHook_PlayerLeave(sit->second.aIndex);
 		}
 		m_sessions.erase(clientSocket);
 	}
@@ -197,18 +203,11 @@ void ElionGameServer::HandleClient(SOCKET clientSocket)
 
 void ElionGameServer::SendPayload(SOCKET client, const std::vector<mu_uint8> &payload)
 {
-	if (client == INVALID_SOCKET)
-	{
-		return;
-	}
+	if (client == INVALID_SOCKET) return;
 
 	mu_uint32 bodySize = static_cast<mu_uint32>(payload.size());
 	bodySize = ((bodySize + CTS_ENCRYPTION_BLOCKSIZE - 1) / CTS_ENCRYPTION_BLOCKSIZE) * CTS_ENCRYPTION_BLOCKSIZE;
-
-	if (bodySize == 0)
-	{
-		return;
-	}
+	if (bodySize == 0) return;
 
 	std::vector<mu_uint8> frame(4 + bodySize);
 	mu_uint32 total = 4 + bodySize;
@@ -219,10 +218,7 @@ void ElionGameServer::SendPayload(SOCKET client, const std::vector<mu_uint8> &pa
 
 	std::copy(payload.begin(), payload.end(), frame.begin() + 4);
 
-	if (!m_crypt->Encrypt(frame.data() + 4, bodySize))
-	{
-		return;
-	}
+	if (!m_crypt->Encrypt(frame.data() + 4, bodySize)) return;
 
 	send(client, reinterpret_cast<char *>(frame.data()), static_cast<int>(frame.size()), 0);
 }
@@ -237,12 +233,15 @@ void ElionGameServer::Broadcast(const std::vector<mu_uint8> &payload, SOCKET exc
 	}
 }
 
+void ElionGameServer::ProcessServerCallbacks()
+{
+	g_ElionJoinServer.ProcessRecv();
+	g_ElionDataServer.ProcessRecv();
+}
+
 void ElionGameServer::ProcessPacket(SOCKET client, const mu_uint8 *buffer, uint32_t size)
 {
-	if (size < 2)
-	{
-		return;
-	}
+	if (size < 2) return;
 
 	uint16_t code = ParseCode(buffer, size);
 
@@ -255,142 +254,36 @@ void ElionGameServer::ProcessPacket(SOCKET client, const mu_uint8 *buffer, uint3
 		{
 			std::cout << "[CLIENTALLOW] version=" << version << " serial=" << serial << std::endl;
 		}
-
-		SendPayload(client, BuildConnect(0, 0x12345678));
+		SendPayload(client, ElionResponseBuilder::BuildConnect(0, 0x12345678));
 		break;
 	}
 
 	case GS2CL_PROT_LOGIN:
-	{
-		std::string username;
-		mu_uint8 passwordHash[HASH_LENGTH];
-		if (!ParseLogin(buffer, size, username, passwordHash))
-		{
-			break;
-		}
-
-		{
-			std::lock_guard<std::mutex> lock(m_mutex);
-			m_sessions[client].account = username;
-			m_sessions[client].allow = true;
-		}
-
-		std::cout << "[LOGIN] account: " << username << std::endl;
-
-		SendPayload(client, BuildLoginResponse(0)); // LR_SUCCESS
-
-		std::vector<ElionCharacterInfo> chars;
-		{
-			std::lock_guard<std::mutex> lock(m_mutex);
-			chars = m_sessions[client].characters;
-		}
-
-		SendPayload(client, BuildCharacterList(chars.data(), static_cast<uint32_t>(chars.size())));
+		HandleLogin(client, buffer, size);
 		break;
-	}
 
 	case GS2CL_PROT_CREATECHARACTER:
-	{
-		mu_uint8 classIndex = 0;
-		std::string name;
-		if (!ParseCreateCharacter(buffer, size, classIndex, name))
-		{
-			break;
-		}
-
-		std::cout << "[CREATE] name=" << name << " class=" << (int)classIndex << std::endl;
-
-		mu_uint8 slot = 0;
-		{
-			std::lock_guard<std::mutex> lock(m_mutex);
-			slot = static_cast<mu_uint8>(m_sessions[client].characters.size());
-		}
-
-		if (slot >= MAX_CHARACTERLIST_COUNT)
-		{
-			ElionCharacterInfo failed;
-			std::memset(&failed, 0, sizeof(failed));
-			failed.ResponseCode = 2; // CCR_NO_FREESLOT
-			SendPayload(client, BuildCreateCharacter(failed));
-			break;
-		}
-
-		ElionCharacterInfo character;
-		std::memset(&character, 0, sizeof(character));
-		character.ResponseCode = 0; // CCR_SUCCESS
-		character.SlotIndex = slot;
-		character.Class = classIndex;
-		character.SubClass = 0;
-		character.ControlCode = 0;
-		character.PkLevel = 0;
-		character.GuildStatus = -1;
-		character.Level = 1;
-		character.DarkRavenLevel = 0;
-		character.Name = name;
-
-		{
-			std::lock_guard<std::mutex> lock(m_mutex);
-			m_sessions[client].characters.push_back(character);
-		}
-
-		SendPayload(client, BuildCreateCharacter(character));
+		HandleCreateCharacter(client, buffer, size);
 		break;
-	}
 
 	case GS2CL_PROT_DELETECHARACTER:
 	{
 		mu_uint8 slotIndex = 0;
-		if (!ParseSlotIndex(buffer, size, slotIndex))
-		{
-			break;
-		}
-
+		if (!ParseSlotIndex(buffer, size, slotIndex)) break;
 		std::cout << "[DELETE] slot=" << (int)slotIndex << std::endl;
 
 		{
 			std::lock_guard<std::mutex> lock(m_mutex);
 			if (slotIndex < m_sessions[client].characters.size())
-			{
 				m_sessions[client].characters.erase(m_sessions[client].characters.begin() + slotIndex);
-			}
 		}
-
-		SendPayload(client, BuildDeleteCharacter(0, slotIndex));
+		SendPayload(client, ElionResponseBuilder::BuildDeleteCharacter(0, slotIndex));
 		break;
 	}
 
 	case GS2CL_PROT_SELECTCHARACTER:
-	{
-		mu_uint8 slotIndex = 0;
-		if (!ParseSlotIndex(buffer, size, slotIndex))
-		{
-			break;
-		}
-
-		std::cout << "[SELECT] slot=" << (int)slotIndex << std::endl;
-
-		ElionCharacterInfo character;
-		std::memset(&character, 0, sizeof(character));
-		character.GuildStatus = -1;
-		character.Level = 1;
-		character.DarkRavenLevel = 0;
-		character.Class = 0;
-		character.SubClass = 0;
-		character.ControlCode = 0;
-		character.PkLevel = 0;
-		character.Name = "Hero";
-
-		{
-			std::lock_guard<std::mutex> lock(m_mutex);
-			if (slotIndex < m_sessions[client].characters.size())
-			{
-				character = m_sessions[client].characters[slotIndex];
-			}
-		}
-
-		SendPayload(client, BuildSelectCharacter(character, 1, 90.0f, 0, 0, 0));
+		HandleSelectCharacter(client, buffer, size);
 		break;
-	}
 
 	case GS2CL_PROT_LOGOUT:
 	{
@@ -398,24 +291,142 @@ void ElionGameServer::ProcessPacket(SOCKET client, const mu_uint8 *buffer, uint3
 		if (ParseLogout(buffer, size, type))
 		{
 			std::cout << "[LOGOUT] type=" << (int)type << std::endl;
-			SendPayload(client, BuildLogoutResponse(type));
+			SendPayload(client, ElionResponseBuilder::BuildLogoutResponse(type));
 		}
 		break;
 	}
 
 	case GS2CL_PROT_LIVE:
-	{
 		break;
-	}
 
+	case GS2CL_PROT_MOVE:
+	case GS2CL_PROT_ATTACK:
+	case GS2CL_PROT_HEROANGLE:
 	case GS2CL_PROT_CHAT:
-	{
-		std::cout << "[CHAT] size=" << size << std::endl;
+		// Delega pro PacketTranslator (ja mapeado)
+		ElionPacketTranslator::OnClientPacket(
+			reinterpret_cast<void*>(client), code, buffer + 2, size - 2);
 		break;
-	}
 
 	default:
 		std::cout << "[UNKNOWN] protocol 0x" << std::hex << code << std::dec << " size=" << size << std::endl;
 		break;
 	}
+}
+
+void ElionGameServer::HandleLogin(SOCKET client, const mu_uint8 *buffer, uint32_t size)
+{
+	std::string username;
+	mu_uint8 passwordHash[HASH_LENGTH];
+	if (!ParseLogin(buffer, size, username, passwordHash)) return;
+
+	// Cria usuario no MGM (slot no gObj[])
+	int aIndex = g_ElionUserManager.CreateUser(client, username);
+	if (aIndex < 0)
+	{
+		SendPayload(client, ElionResponseBuilder::BuildLoginResponse(1)); // LR_FAIL
+		return;
+	}
+
+	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+		m_sessions[client].account = username;
+		m_sessions[client].allow = true;
+		m_sessions[client].aIndex = aIndex;
+	}
+
+	std::cout << "[LOGIN] account: " << username << " aIndex=" << aIndex << std::endl;
+	SendPayload(client, ElionResponseBuilder::BuildLoginResponse(0)); // LR_SUCCESS
+
+	// Envia character list (stub - depois buscar do DataServer)
+	std::vector<ElionCharacterInfo> chars;
+	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+		chars = m_sessions[client].characters;
+	}
+	SendPayload(client, ElionResponseBuilder::BuildCharacterList(chars.data(), static_cast<uint32_t>(chars.size())));
+}
+
+void ElionGameServer::HandleCreateCharacter(SOCKET client, const mu_uint8 *buffer, uint32_t size)
+{
+	mu_uint8 classIndex = 0;
+	std::string name;
+	if (!ParseCreateCharacter(buffer, size, classIndex, name)) return;
+
+	std::cout << "[CREATE] name=" << name << " class=" << (int)classIndex << std::endl;
+
+	mu_uint8 slot = 0;
+	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+		slot = static_cast<mu_uint8>(m_sessions[client].characters.size());
+	}
+
+	if (slot >= MAX_CHARACTERLIST_COUNT)
+	{
+		ElionCharacterInfo failed;
+		std::memset(&failed, 0, sizeof(failed));
+		failed.ResponseCode = 2; // CCR_NO_FREESLOT
+		SendPayload(client, ElionResponseBuilder::BuildCreateCharacter(failed));
+		return;
+	}
+
+	ElionCharacterInfo character;
+	std::memset(&character, 0, sizeof(character));
+	character.ResponseCode = 0;
+	character.SlotIndex = slot;
+	character.Class = classIndex;
+	character.SubClass = 0;
+	character.ControlCode = 0;
+	character.PkLevel = 0;
+	character.GuildStatus = -1;
+	character.Level = 1;
+	character.DarkRavenLevel = 0;
+	character.Name = name;
+
+	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+		m_sessions[client].characters.push_back(character);
+	}
+
+	SendPayload(client, ElionResponseBuilder::BuildCreateCharacter(character));
+}
+
+void ElionGameServer::HandleSelectCharacter(SOCKET client, const mu_uint8 *buffer, uint32_t size)
+{
+	mu_uint8 slotIndex = 0;
+	if (!ParseSlotIndex(buffer, size, slotIndex)) return;
+
+	std::cout << "[SELECT] slot=" << (int)slotIndex << std::endl;
+
+	ElionCharacterInfo character;
+	std::memset(&character, 0, sizeof(character));
+	character.GuildStatus = -1;
+	character.Level = 1;
+	character.DarkRavenLevel = 0;
+	character.Class = 0;
+	character.SubClass = 0;
+	character.ControlCode = 0;
+	character.PkLevel = 0;
+	character.Name = "Hero";
+
+	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+		if (slotIndex < m_sessions[client].characters.size())
+			character = m_sessions[client].characters[slotIndex];
+	}
+
+	// Atualiza nome no UserManager
+	g_ElionUserManager.SetCharacterName(client, character.Name);
+
+	// Marca como inGame
+	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+		m_sessions[client].inGame = true;
+	}
+
+	// Hook de entrada no jogo
+	int aIndex = g_ElionUserManager.GetIndex(client);
+	if (aIndex >= 0) ElionHook_PlayerEnter(aIndex);
+
+	SendPayload(client, ElionResponseBuilder::BuildSelectCharacter(character, 1, 90.0f, 125, 125, 0));
 }

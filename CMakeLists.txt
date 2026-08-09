@@ -11,8 +11,14 @@ endif()
 add_executable(ElionGameServer
     GameServerAdapter/Main.cpp
     GameServerAdapter/ElionGameServer.cpp
+    GameServerAdapter/ElionUserManager.cpp
+    GameServerAdapter/ElionJoinServerClient.cpp
+    GameServerAdapter/ElionDataServerClient.cpp
+    GameServerAdapter/ElionEventHook.cpp
     Protocol/ElionBlowfish.cpp
     Protocol/PacketParser.cpp
+    Protocol/PacketTranslator.cpp
+    Protocol/ElionResponseBuilder.cpp
 )
 
 target_include_directories(ElionGameServer PRIVATE
