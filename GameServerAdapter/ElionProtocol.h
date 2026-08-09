@@ -21,15 +21,23 @@
 //    (offsetof(MU_PACKET_HEADER, Buffer)) = 4.
 //
 // 2) CRIPTOGRAFIA: o payload (tudo depois desses 4 bytes) e cifrado com
-//    Blowfish (MUBlowfish, ver shared_encryption.h: CTS_ENCRYPTION_BLOCKSIZE/
-//    KEYSIZE = MUBlowfish::BytesLength/KeyLength) e o tamanho e sempre
-//    arredondado pra multiplo do block size do Blowfish.
-//    ISSO E O PRIMEIRO BLOQUEIO REAL DO PROJETO: sem a chave Blowfish
-//    correta (embutida no client, normalmente em mu_networkmanager.cpp ou
-//    equivalente) o adapter nao consegue nem ler o opcode do pacote.
-//    Antes de escrever qualquer handler de FASE 2/3, extrair essa chave e
-//    validar um decode simples (ex.: decodar um CL2GS_REQUEST_HEROANGLE e
-//    conferir se os bytes de Angle fazem sentido) tem que ser o passo zero.
+//    Blowfish ECB, blocos de 8 bytes (ver shared_encryption.h:
+//    CTS_ENCRYPTION_BLOCKSIZE/KEYSIZE = MUBlowfish::BytesLength/KeyLength).
+//    RESOLVIDO: a chave e FIXA (nao ha handshake por sessao) e esta
+//    hardcoded no proprio cliente, em
+//    ClientSource/ElionBase/gs_networkobject.cpp (g_GameServerKey, 56
+//    bytes) - a mesma chave e usada pro ConnectServer (g_ConnectServerKey
+//    em cs_networkobject.cpp e byte-a-byte identica). Implementei o
+//    algoritmo padrao do Blowfish em ElionBlowfish.h usando essa chave e
+//    validei o resultado contra uma implementacao de referencia
+//    (pycryptodome) com o mesmo texto simples - bateu byte a byte.
+//    Um g_GameServerIV de 8 bytes tambem existe no client mas nunca e
+//    passado pro construtor do MUBlowfish nem usado nas chamadas de
+//    Encode/Decode que encontrei - aparenta ser resto de uma versao
+//    anterior (CBC). Se, ao testar contra pacotes capturados de verdade,
+//    o decode nao bater, o IV e o primeiro lugar pra checar - pode
+//    significar que existe uma variante CBC em algum outro caminho de
+//    codigo que eu nao vi neste dump do repositorio.
 //
 // 3) Depois de descriptografado, o payload comeca com:
 //        mu_uint16 Code;   // == CL2GS_PROTOCOL (ver enum abaixo)
@@ -57,6 +65,8 @@
 #include <cstdint>
 #include <cstring>
 
+#include "ElionBlowfish.h"
+
 // --------------------------------------------------------------------------
 // Framing (identico ao MU_PACKET_HEADER do client)
 // --------------------------------------------------------------------------
@@ -69,10 +79,7 @@ struct ELION_PACKET_HEADER
 #pragma pack(pop)
 
 #define ELION_PACKET_MINIMUM_SIZE offsetof(ELION_PACKET_HEADER, Buffer) // = 4
-
-// Preencher com o valor real assim que a chave Blowfish do client for
-// extraida. Ate la, ElionDecrypt() abaixo e so um placeholder.
-#define ELION_BLOWFISH_BLOCKSIZE 8   // MUBlowfish::BytesLength (confirmar no client)
+#define ELION_BLOWFISH_BLOCKSIZE ElionBlowfish::BytesLength // = 8
 
 // --------------------------------------------------------------------------
 // Opcodes Client -> GameServer (copiado 1:1 de cltogs_protocol.h,
@@ -240,13 +247,29 @@ private:
     uint32_t m_offset;
 };
 
-// Placeholder - substituir pela implementacao Blowfish real assim que a
-// chave for extraida do client. Enquanto isso retorna false de proposito
-// pra nao deixar ninguem assumir que pacotes estao sendo lidos "as claras".
-inline bool ElionDecrypt(uint8_t * /*buffer*/, uint32_t /*length*/)
+// Decodifica em lugar (in-place), igual o client faz em Encode(buffer,
+// buffer, size). 'length' deve ser multiplo de 8 - se nao for, o pacote
+// esta truncado/corrompido e deve ser descartado ANTES de chamar isto
+// (nao tente decodificar o resto, um bloco incompleto nao decodifica pra
+// nada util em ECB).
+inline bool ElionDecrypt(uint8_t *buffer, uint32_t length)
 {
-    // TODO Fase 1: Blowfish decode (CTS_ENCRYPTION_BLOCKSIZE = MUBlowfish::BytesLength)
-    return false;
+    if (length == 0 || length % ELION_BLOWFISH_BLOCKSIZE != 0)
+        return false;
+
+    static const ElionBlowfish s_cipher(ELION_GAMESERVER_KEY, ElionBlowfish::KeyLength);
+    s_cipher.Decode(buffer, buffer, length);
+    return true;
+}
+
+// Inverso, pra quando o adapter precisar montar respostas (GS2CL_*) no
+// formato Elion antes de mandar pro socket do cliente - ainda nao
+// consumido em nenhum lugar (isso e trabalho da Fase 2, respostas de
+// LOGIN/CHARACTERLIST), mas ja deixo pronto porque e a mesma chave.
+inline void ElionEncrypt(uint8_t *buffer, uint32_t length)
+{
+    static const ElionBlowfish s_cipher(ELION_GAMESERVER_KEY, ElionBlowfish::KeyLength);
+    s_cipher.Encode(buffer, buffer, length);
 }
 
 #endif // __ELION_PROTOCOL_H__
