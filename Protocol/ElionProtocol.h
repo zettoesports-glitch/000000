@@ -1,4 +1,6 @@
-// ElionProtocol.h — VERSAO ATUALIZADA
+// Protocol/ElionProtocol.h
+// VERSAO ATUALIZADA: ReadString + AngleToDir
+
 #ifndef __ELION_PROTOCOL_H__
 #define __ELION_PROTOCOL_H__
 

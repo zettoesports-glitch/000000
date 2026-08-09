@@ -1,28 +1,30 @@
-000000/                           ← raiz (CMakeLists.txt aqui)
+000000/
 ├── CMakeLists.txt
 ├── ConnectServer/
-│   ├── ElionConnectServerClient.h      → Cliente TCP pro ConnectServer MGM
+│   ├── ElionConnectServerClient.h
 │   └── ElionConnectServerClient.cpp
 ├── DataServer/
-│   ├── ElionDataServerClient.h         → Cliente TCP pro DataServer MGM
+│   ├── ElionDataServerClient.h
 │   └── ElionDataServerClient.cpp
 ├── GameServerAdapter/
-│   ├── Main.cpp                        → Entry point (WinMain)
-│   ├── ElionGameServer.h               → Servidor TCP (porta 30000)
+│   ├── Main.cpp
+│   ├── ElionGameServer.h
 │   ├── ElionGameServer.cpp
-│   ├── ElionEventHook.h                → Hooks de eventos do MGM
+│   ├── ElionEventHook.h
 │   └── ElionEventHook.cpp
 ├── JoinServer/
-│   ├── ElionJoinServerClient.h         → Cliente TCP pro JoinServer MGM
+│   ├── ElionJoinServerClient.h
 │   └── ElionJoinServerClient.cpp
 ├── Protocol/
-│   ├── ElionBlowfish.h                 → Criptografia (existente)
-│   ├── ElionProtocol.h                 → Protocolos + ElionReader (atualizado)
-│   ├── ElionPackets.h                  → Structs (existente)
-│   ├── PacketParser.h/.cpp             → Parser binário (existente)
-│   ├── PacketTranslator.cpp            → MOVE, ATTACK, HEROANGLE, CHAT
-│   ├── ElionResponseBuilder.h          → Construtor de respostas GS2CL
-│   └── ElionResponseBuilder.cpp
+│   ├── ElionBlowfish.h          (existente)
+│   ├── ElionBlowfish.cpp        (existente)
+│   ├── ElionProtocol.h            (atualizado — ReadString + AngleToDir)
+│   ├── ElionPackets.h             (atualizado — comentarios std::string)
+│   ├── PacketParser.h             (existente)
+│   ├── PacketParser.cpp           (CORRIGIDO — uint16_t strings)
+│   ├── PacketTranslator.cpp       (atualizado — GetIndex real)
+│   ├── ElionResponseBuilder.h     (novo)
+│   └── ElionResponseBuilder.cpp   (novo)
 └── Util/
-    ├── ElionUserManager.h              → Mapeamento SOCKET ↔ aIndex
+    ├── ElionUserManager.h
     └── ElionUserManager.cpp
