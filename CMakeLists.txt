@@ -11,6 +11,7 @@ endif()
 add_executable(ElionGameServer
     GameServerAdapter/Main.cpp
     GameServerAdapter/ElionGameServer.cpp
+    Protocol/ElionBlowfish.cpp
     Protocol/PacketParser.cpp
 )
 

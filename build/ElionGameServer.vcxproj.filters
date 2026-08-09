@@ -7,6 +7,9 @@
     <ClCompile Include="G:\Elion\000000\GameServerAdapter\ElionGameServer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="G:\Elion\000000\Protocol\ElionBlowfish.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="G:\Elion\000000\Protocol\PacketParser.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

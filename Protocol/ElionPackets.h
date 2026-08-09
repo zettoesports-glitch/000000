@@ -4,155 +4,95 @@
 #pragma once
 
 #include <cstdint>
+#include <vector>
+#include <string>
 #include "ElionProtocol.h"
 
-#pragma pack(push, 1)
-
-// Client<->Server header: 2-byte protocol code
-struct MU_CLIENT_TO_SERVER_HEADER
+// Mirror of SHARED::CHARSET_PACKET (client)
+struct ElionCharset
 {
-	mu_uint16 Code;
+	mu_uint8 Enabled;
+	mu_uint8 Type;
+	mu_uint8 Level;
+	mu_uint8 ExcOption;
+	mu_uint8 SetOption;
+	mu_uint16 Index;
 };
 
-struct MU_SERVER_TO_CLIENT_HEADER
+// Character row used by CHARACTERLIST and CREATECHARACTER responses
+struct ElionCharacterInfo
 {
-	mu_uint16 Code;
-};
-
-// Cliente → Servidor
-struct CL2GS_REQUEST_CLIENTALLOW
-{
-	MU_CLIENT_TO_SERVER_HEADER Header;
-	mu_uint8 Version[10];
-	mu_uint8 Serial[128];
-};
-
-struct CL2GS_REQUEST_LOGIN
-{
-	MU_CLIENT_TO_SERVER_HEADER Header;
-	mu_uint8 Username[ACCOUNT_MAXIMUM];
-	mu_uint8 PasswordHash[HASH_LENGTH];
-};
-
-struct CL2GS_REQUEST_CHARACTERLIST
-{
-	MU_CLIENT_TO_SERVER_HEADER Header;
-};
-
-struct CL2GS_REQUEST_CREATECHARACTER
-{
-	MU_CLIENT_TO_SERVER_HEADER Header;
+	mu_uint8 ResponseCode;
+	mu_uint8 SlotIndex;
 	mu_uint8 Class;
-	mu_uint8 CharacterName[CHARACTER_MAXIMUM];
+	mu_uint8 SubClass;
+	mu_uint8 ControlCode;
+	mu_uint8 PkLevel;
+	mu_int16 GuildStatus;
+	mu_uint16 Level;
+	mu_uint16 DarkRavenLevel;
+	std::string Name;
 };
 
-struct CL2GS_REQUEST_DELETECHARACTER
+namespace ElionPackets
 {
-	MU_CLIENT_TO_SERVER_HEADER Header;
-	mu_uint8 SlotIndex;
-};
+	static const mu_uint32 GAME_MAX_CLASS = 6;
+	static const mu_uint32 GAME_MAX_EQUIPMENT = 12;
+	static const mu_uint32 MAX_CHARACTERLIST_COUNT = 5;
 
-struct CL2GS_REQUEST_SELECTCHARACTER
-{
-	MU_CLIENT_TO_SERVER_HEADER Header;
-	mu_uint8 SlotIndex;
-};
+	class Writer
+	{
+	public:
+		Writer();
 
-struct CL2GS_REQUEST_LOGOUT
-{
-	MU_CLIENT_TO_SERVER_HEADER Header;
-	mu_uint8 Type;
-};
+		void WriteU16(mu_uint16 value);
+		void WriteU32(mu_uint32 value);
+		void WriteBytes(const mu_uint8 *data, mu_uint32 length);
+		void WriteString(const std::string &value);
+		void WriteCharset(const ElionCharset &value);
+		void WriteCharsetDefault(); // writes 5 zero bytes (empty equipment slot)
 
-struct CL2GS_REQUEST_MOVE
-{
-	MU_CLIENT_TO_SERVER_HEADER Header;
-	mu_uint8 X;
-	mu_uint8 Y;
-};
+		const std::vector<mu_uint8> &Data() const { return m_data; }
+		std::vector<mu_uint8> &Data() { return m_data; }
 
-struct CL2GS_REQUEST_HEROANGLE
-{
-	MU_CLIENT_TO_SERVER_HEADER Header;
-	mu_float Angle;
-};
+	private:
+		std::vector<mu_uint8> m_data;
+	};
 
-struct CL2GS_REQUEST_ATTACK
-{
-	MU_CLIENT_TO_SERVER_HEADER Header;
-	mu_int16 Key;
-};
+	class Reader
+	{
+	public:
+		Reader(const mu_uint8 *data, mu_uint32 length);
 
-struct CL2GS_REQUEST_CHAT
-{
-	MU_CLIENT_TO_SERVER_HEADER Header;
-	mu_uint8 Message[MAX_CHAT_SIZE];
-};
+		bool ReadU8(mu_uint8 &value);
+		bool ReadU16(mu_uint16 &value);
+		bool ReadU32(mu_uint32 &value);
+		bool ReadBytes(mu_uint8 *out, mu_uint32 length);
+		bool ReadString(std::string &out, mu_uint32 limit);
 
-struct CL2GS_REQUEST_WHISPER
-{
-	MU_CLIENT_TO_SERVER_HEADER Header;
-	mu_uint8 Name[CHARACTER_MAXIMUM];
-	mu_uint8 Message[MAX_CHAT_SIZE];
-};
+	private:
+		const mu_uint8 *m_data;
+		mu_uint32 m_length;
+		mu_uint32 m_offset;
+	};
 
-struct CL2GS_LIVE
-{
-	MU_CLIENT_TO_SERVER_HEADER Header;
-};
+	// Payload builders (body only; no 4-byte size header).
+	std::vector<mu_uint8> BuildConnect(mu_uint16 slot, mu_uint32 passwordSecret);
+	std::vector<mu_uint8> BuildLoginResponse(mu_uint8 response);
+	std::vector<mu_uint8> BuildCharacterList(const ElionCharacterInfo *characters, mu_uint32 count);
+	std::vector<mu_uint8> BuildCreateCharacter(const ElionCharacterInfo &character);
+	std::vector<mu_uint8> BuildDeleteCharacter(mu_uint8 responseCode, mu_uint8 slotIndex);
+	std::vector<mu_uint8> BuildSelectCharacter(const ElionCharacterInfo &character,
+		mu_uint32 key, mu_float direction, mu_uint8 map, mu_uint8 positionX, mu_uint8 positionY);
+	std::vector<mu_uint8> BuildLogoutResponse(mu_uint8 type);
 
-// Servidor → Cliente
-struct GS2CL_RECEIVE_CONNECT
-{
-	MU_SERVER_TO_CLIENT_HEADER Header;
-	mu_uint16 Slot;
-	mu_uint32 PasswordSecret;
-};
-
-struct GS2CL_RESPONSE_LOGIN
-{
-	MU_SERVER_TO_CLIENT_HEADER Header;
-	mu_uint8 Response;
-};
-
-struct GS2CL_RESPONSE_CHARACTERLIST
-{
-	MU_SERVER_TO_CLIENT_HEADER Header;
-	mu_uint32 CharactersCount;
-};
-
-struct GS2CL_RESPONSE_LOGOUT
-{
-	MU_SERVER_TO_CLIENT_HEADER Header;
-	mu_uint8 Type;
-};
-
-struct GS2CL_RECEIVE_CHAT
-{
-	MU_SERVER_TO_CLIENT_HEADER Header;
-	mu_int16 Key;
-	mu_uint8 Name[CHARACTER_MAXIMUM];
-	mu_uint8 Message[MAX_CHAT_SIZE];
-};
-
-struct GS2CL_RECEIVE_WHISPER
-{
-	MU_SERVER_TO_CLIENT_HEADER Header;
-	mu_uint8 Name[CHARACTER_MAXIMUM];
-	mu_uint8 Message[MAX_CHAT_SIZE];
-};
-
-struct GS2CL_RECEIVE_NOTICE
-{
-	MU_SERVER_TO_CLIENT_HEADER Header;
-	mu_uint8 Type;
-	mu_uint8 Count;
-	mu_uint16 Delay;
-	mu_uint32 Color;
-	mu_uint8 Speed;
-	mu_uint8 Message[MAX_CHAT_SIZE];
-};
-
-#pragma pack(pop)
+	// Request parsing from a decrypted body.
+	mu_uint16 ParseCode(const mu_uint8 *data, mu_uint32 length);
+	bool ParseClientAllow(const mu_uint8 *data, mu_uint32 length, std::string &version, std::string &serial);
+	bool ParseLogin(const mu_uint8 *data, mu_uint32 length, std::string &username, mu_uint8 passwordHash[HASH_LENGTH]);
+	bool ParseCreateCharacter(const mu_uint8 *data, mu_uint32 length, mu_uint8 &classIndex, std::string &name);
+	bool ParseSlotIndex(const mu_uint8 *data, mu_uint32 length, mu_uint8 &slotIndex);
+	bool ParseLogout(const mu_uint8 *data, mu_uint32 length, mu_uint8 &type);
+}
 
 #endif

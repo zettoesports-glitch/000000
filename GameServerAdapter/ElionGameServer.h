@@ -9,7 +9,8 @@
 #include <map>
 #include <string>
 
-#include "ElionProtocol.h"
+#include "ElionPackets.h"
+#include "ElionBlowfish.h"
 
 class ElionGameServer
 {
@@ -22,16 +23,24 @@ public:
 	void AcceptClients();
 
 	void HandleClient(SOCKET clientSocket);
-	void ProcessPacket(SOCKET client, uint8_t *buffer, int size);
-	void SendPacket(SOCKET client, uint8_t *buffer, int size);
-	void Broadcast(uint8_t *buffer, int size, SOCKET exclude);
 
 private:
-	bool StreamReceive(SOCKET client, uint8_t *buffer, int size);
+	struct Session
+	{
+		std::string account;
+		std::vector<mu_uint8> recvBuffer;
+		std::vector<ElionCharacterInfo> characters;
+		bool allow = false;
+	};
 
+	void ProcessPacket(SOCKET client, const mu_uint8 *buffer, uint32_t size);
+	void SendPayload(SOCKET client, const std::vector<mu_uint8> &payload);
+	void Broadcast(const std::vector<mu_uint8> &payload, SOCKET exclude);
+
+	ElionBlowfish *m_crypt;
 	SOCKET m_listenSocket;
 	std::vector<SOCKET> m_clients;
-	std::map<SOCKET, std::string> m_accounts;
+	std::map<SOCKET, Session> m_sessions;
 	std::mutex m_mutex;
 	bool m_running;
 };

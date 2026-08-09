@@ -4,10 +4,22 @@
 #include <iostream>
 #include <cstring>
 #include <thread>
-#include <chrono>
+#include <iterator>
+
+using namespace ElionPackets;
+
+// g_GameServerKey (56 bytes) - confirmed from client source
+static const mu_uint8 g_GameServerKey[ElionBlowfish::KeyLength] = {
+	0xb7, 0xee, 0xeb, 0x23, 0x2b, 0xee, 0xff, 0xf0, 0x42, 0x35, 0x3f, 0x9e,
+	0xdc, 0xa8, 0x74, 0xd1, 0xf8, 0x61, 0x78, 0xfa, 0x2f, 0xd1, 0xb2, 0x4a,
+	0x71, 0xb0, 0xcf, 0x9e, 0xf9, 0x96, 0x4a, 0x26, 0x26, 0xf2, 0x69, 0x40,
+	0x6f, 0x90, 0x70, 0x17, 0xd2, 0xce, 0xf5, 0xd3, 0xe4, 0x00, 0x80, 0x21,
+	0x97, 0xef, 0x73, 0xcc, 0xc2, 0x4c, 0xb3, 0x7c,
+};
 
 ElionGameServer::ElionGameServer()
-	: m_listenSocket(INVALID_SOCKET)
+	: m_crypt(nullptr)
+	, m_listenSocket(INVALID_SOCKET)
 	, m_running(false)
 {
 }
@@ -15,10 +27,14 @@ ElionGameServer::ElionGameServer()
 ElionGameServer::~ElionGameServer()
 {
 	Stop();
+	delete m_crypt;
+	m_crypt = nullptr;
 }
 
 bool ElionGameServer::Start(uint16_t port)
 {
+	m_crypt = new ElionBlowfish(g_GameServerKey, sizeof(g_GameServerKey));
+
 	m_listenSocket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
 	if (m_listenSocket == INVALID_SOCKET)
 	{
@@ -66,6 +82,7 @@ void ElionGameServer::Stop()
 		closesocket(client);
 	}
 	m_clients.clear();
+	m_sessions.clear();
 
 	if (m_listenSocket != INVALID_SOCKET)
 	{
@@ -91,6 +108,7 @@ void ElionGameServer::AcceptClients()
 		{
 			std::lock_guard<std::mutex> lock(m_mutex);
 			m_clients.push_back(clientSocket);
+			m_sessions[clientSocket] = Session();
 		}
 
 		std::cout << "Client connected" << std::endl;
@@ -105,14 +123,62 @@ void ElionGameServer::HandleClient(SOCKET clientSocket)
 
 	while (m_running)
 	{
-		int size = recv(clientSocket, reinterpret_cast<char *>(buffer), sizeof(buffer), 0);
-
-		if (size <= 0)
+		int nrecv = recv(clientSocket, reinterpret_cast<char *>(buffer), sizeof(buffer), 0);
+		if (nrecv <= 0)
 		{
 			break;
 		}
 
-		ProcessPacket(clientSocket, buffer, size);
+		Session *session = nullptr;
+		{
+			std::lock_guard<std::mutex> lock(m_mutex);
+			auto it = m_sessions.find(clientSocket);
+			if (it != m_sessions.end())
+			{
+				session = &it->second;
+			}
+		}
+		if (session == nullptr)
+		{
+			break;
+		}
+
+		session->recvBuffer.insert(session->recvBuffer.end(), buffer, buffer + nrecv);
+
+		// Consume complete frames: [u32 Size][encrypted payload of Size-4]
+		bool progress = true;
+		while (progress && session->recvBuffer.size() >= 4)
+		{
+			progress = false;
+
+			mu_uint32 frameSize =
+				static_cast<mu_uint32>(session->recvBuffer[0]) |
+				(static_cast<mu_uint32>(session->recvBuffer[1]) << 8) |
+				(static_cast<mu_uint32>(session->recvBuffer[2]) << 16) |
+				(static_cast<mu_uint32>(session->recvBuffer[3]) << 24);
+
+			if (frameSize <= 4 ||
+				(frameSize - 4) % CTS_ENCRYPTION_BLOCKSIZE != 0 ||
+				session->recvBuffer.size() < frameSize)
+			{
+				break;
+			}
+
+			std::vector<mu_uint8> payload(session->recvBuffer.begin() + 4,
+				session->recvBuffer.begin() + frameSize);
+
+			session->recvBuffer.erase(session->recvBuffer.begin(),
+				session->recvBuffer.begin() + frameSize);
+
+			if (!m_crypt->Decrypt(payload.data(), payload.size()))
+			{
+				std::cout << "[CRYPTO] decrypt failed" << std::endl;
+				break;
+			}
+
+			ProcessPacket(clientSocket, payload.data(), static_cast<uint32_t>(payload.size()));
+			progress = true;
+		}
 	}
 
 	{
@@ -122,141 +188,234 @@ void ElionGameServer::HandleClient(SOCKET clientSocket)
 		{
 			m_clients.erase(it);
 		}
-		m_accounts.erase(clientSocket);
+		m_sessions.erase(clientSocket);
 	}
 
 	closesocket(clientSocket);
 	std::cout << "Client disconnected" << std::endl;
 }
 
-void ElionGameServer::ProcessPacket(SOCKET client, uint8_t *buffer, int size)
-{
-	if (size < static_cast<int>(sizeof(MU_CLIENT_TO_SERVER_HEADER)))
-	{
-		return;
-	}
-
-	uint16_t code = ParsePacketCode(buffer, size);
-
-	switch (code)
-	{
-	case GS2CL_PROT_LIVE:
-	{
-		std::cout << "[LIVE] received" << std::endl;
-
-		GS2CL_RECEIVE_NOTICE notice;
-		std::memset(&notice, 0, sizeof(notice));
-		notice.Header.Code = GS2CL_PROT_NOTICE;
-		notice.Type = 0;
-		notice.Count = 1;
-		notice.Delay = 0;
-		notice.Color = 0x00FFFFFF;
-		notice.Speed = 10;
-		const char *message = "Bem-vindo ao ElionMU Adapter!";
-		std::memcpy(notice.Message, message, std::strlen(message) + 1);
-		SendPacket(client, reinterpret_cast<uint8_t *>(&notice), sizeof(notice));
-		break;
-	}
-
-	case GS2CL_PROT_CONNECTED:
-	{
-		std::cout << "[CONNECT] received" << std::endl;
-
-		GS2CL_RECEIVE_CONNECT connectPacket;
-		std::memset(&connectPacket, 0, sizeof(connectPacket));
-		connectPacket.Header.Code = GS2CL_PROT_CONNECTED;
-		connectPacket.Slot = 0;
-		connectPacket.PasswordSecret = 0x12345678;
-		SendPacket(client, reinterpret_cast<uint8_t *>(&connectPacket), sizeof(connectPacket));
-		break;
-	}
-
-	case GS2CL_PROT_LOGIN:
-	{
-		CL2GS_REQUEST_LOGIN loginPacket;
-		if (ParsePacketLogin(buffer, size, loginPacket))
-		{
-			std::string username(reinterpret_cast<char *>(loginPacket.Username));
-
-			{
-				std::lock_guard<std::mutex> lock(m_mutex);
-				m_accounts[client] = username;
-			}
-
-			std::cout << "[LOGIN] account: " << username << std::endl;
-
-			GS2CL_RESPONSE_LOGIN loginResponse;
-			std::memset(&loginResponse, 0, sizeof(loginResponse));
-			loginResponse.Header.Code = GS2CL_PROT_LOGIN;
-			loginResponse.Response = 1;
-			SendPacket(client, reinterpret_cast<uint8_t *>(&loginResponse), sizeof(loginResponse));
-
-			GS2CL_RESPONSE_CHARACTERLIST listPacket;
-			std::memset(&listPacket, 0, sizeof(listPacket));
-			listPacket.Header.Code = GS2CL_PROT_CHARACTERLIST;
-			listPacket.CharactersCount = 0;
-			SendPacket(client, reinterpret_cast<uint8_t *>(&listPacket), sizeof(listPacket));
-		}
-		break;
-	}
-
-	case GS2CL_PROT_CHAT:
-	{
-		CL2GS_REQUEST_CHAT chatPacket;
-		if (ParsePacketChat(buffer, size, chatPacket))
-		{
-			std::string name = "Adapter";
-			std::string message(reinterpret_cast<char *>(chatPacket.Message));
-
-			std::cout << "[CHAT] " << name << ": " << message << std::endl;
-
-			GS2CL_RECEIVE_CHAT chatBroadcast;
-			std::memset(&chatBroadcast, 0, sizeof(chatBroadcast));
-			chatBroadcast.Header.Code = GS2CL_PROT_CHAT;
-			chatBroadcast.Key = 0;
-			std::memcpy(chatBroadcast.Name, name.c_str(), std::min<size_t>(name.size() + 1, CHARACTER_MAXIMUM));
-			std::memcpy(chatBroadcast.Message, message.c_str(), std::min<size_t>(message.size() + 1, MAX_CHAT_SIZE));
-			Broadcast(reinterpret_cast<uint8_t *>(&chatBroadcast), sizeof(chatBroadcast), INVALID_SOCKET);
-		}
-		break;
-	}
-
-	case GS2CL_PROT_LOGOUT:
-	{
-		std::cout << "[LOGOUT] received" << std::endl;
-
-		GS2CL_RESPONSE_LOGOUT logoutPacket;
-		std::memset(&logoutPacket, 0, sizeof(logoutPacket));
-		logoutPacket.Header.Code = GS2CL_PROT_LOGOUT;
-		logoutPacket.Type = 0;
-		SendPacket(client, reinterpret_cast<uint8_t *>(&logoutPacket), sizeof(logoutPacket));
-		break;
-	}
-
-	default:
-		std::cout << "[UNKNOWN] protocol 0x" << std::hex << code << std::dec << " size=" << size << std::endl;
-		break;
-	}
-}
-
-void ElionGameServer::SendPacket(SOCKET client, uint8_t *buffer, int size)
+void ElionGameServer::SendPayload(SOCKET client, const std::vector<mu_uint8> &payload)
 {
 	if (client == INVALID_SOCKET)
 	{
 		return;
 	}
 
-	send(client, reinterpret_cast<char *>(buffer), size, 0);
+	mu_uint32 bodySize = static_cast<mu_uint32>(payload.size());
+	bodySize = ((bodySize + CTS_ENCRYPTION_BLOCKSIZE - 1) / CTS_ENCRYPTION_BLOCKSIZE) * CTS_ENCRYPTION_BLOCKSIZE;
+
+	if (bodySize == 0)
+	{
+		return;
+	}
+
+	std::vector<mu_uint8> frame(4 + bodySize);
+	mu_uint32 total = 4 + bodySize;
+	frame[0] = static_cast<mu_uint8>(total & 0xFF);
+	frame[1] = static_cast<mu_uint8>((total >> 8) & 0xFF);
+	frame[2] = static_cast<mu_uint8>((total >> 16) & 0xFF);
+	frame[3] = static_cast<mu_uint8>((total >> 24) & 0xFF);
+
+	std::copy(payload.begin(), payload.end(), frame.begin() + 4);
+
+	if (!m_crypt->Encrypt(frame.data() + 4, bodySize))
+	{
+		return;
+	}
+
+	send(client, reinterpret_cast<char *>(frame.data()), static_cast<int>(frame.size()), 0);
 }
 
-void ElionGameServer::Broadcast(uint8_t *buffer, int size, SOCKET exclude)
+void ElionGameServer::Broadcast(const std::vector<mu_uint8> &payload, SOCKET exclude)
 {
+	(void)exclude;
 	std::lock_guard<std::mutex> lock(m_mutex);
 	for (SOCKET client : m_clients)
 	{
-		if (client != exclude)
+		SendPayload(client, payload);
+	}
+}
+
+void ElionGameServer::ProcessPacket(SOCKET client, const mu_uint8 *buffer, uint32_t size)
+{
+	if (size < 2)
+	{
+		return;
+	}
+
+	uint16_t code = ParseCode(buffer, size);
+
+	switch (code)
+	{
+	case GS2CL_PROT_CLIENTALLOW:
+	{
+		std::string version, serial;
+		if (ParseClientAllow(buffer, size, version, serial))
 		{
-			send(client, reinterpret_cast<char *>(buffer), size, 0);
+			std::cout << "[CLIENTALLOW] version=" << version << " serial=" << serial << std::endl;
 		}
+
+		SendPayload(client, BuildConnect(0, 0x12345678));
+		break;
+	}
+
+	case GS2CL_PROT_LOGIN:
+	{
+		std::string username;
+		mu_uint8 passwordHash[HASH_LENGTH];
+		if (!ParseLogin(buffer, size, username, passwordHash))
+		{
+			break;
+		}
+
+		{
+			std::lock_guard<std::mutex> lock(m_mutex);
+			m_sessions[client].account = username;
+			m_sessions[client].allow = true;
+		}
+
+		std::cout << "[LOGIN] account: " << username << std::endl;
+
+		SendPayload(client, BuildLoginResponse(0)); // LR_SUCCESS
+
+		std::vector<ElionCharacterInfo> chars;
+		{
+			std::lock_guard<std::mutex> lock(m_mutex);
+			chars = m_sessions[client].characters;
+		}
+
+		SendPayload(client, BuildCharacterList(chars.data(), static_cast<uint32_t>(chars.size())));
+		break;
+	}
+
+	case GS2CL_PROT_CREATECHARACTER:
+	{
+		mu_uint8 classIndex = 0;
+		std::string name;
+		if (!ParseCreateCharacter(buffer, size, classIndex, name))
+		{
+			break;
+		}
+
+		std::cout << "[CREATE] name=" << name << " class=" << (int)classIndex << std::endl;
+
+		mu_uint8 slot = 0;
+		{
+			std::lock_guard<std::mutex> lock(m_mutex);
+			slot = static_cast<mu_uint8>(m_sessions[client].characters.size());
+		}
+
+		if (slot >= MAX_CHARACTERLIST_COUNT)
+		{
+			ElionCharacterInfo failed;
+			std::memset(&failed, 0, sizeof(failed));
+			failed.ResponseCode = 2; // CCR_NO_FREESLOT
+			SendPayload(client, BuildCreateCharacter(failed));
+			break;
+		}
+
+		ElionCharacterInfo character;
+		std::memset(&character, 0, sizeof(character));
+		character.ResponseCode = 0; // CCR_SUCCESS
+		character.SlotIndex = slot;
+		character.Class = classIndex;
+		character.SubClass = 0;
+		character.ControlCode = 0;
+		character.PkLevel = 0;
+		character.GuildStatus = -1;
+		character.Level = 1;
+		character.DarkRavenLevel = 0;
+		character.Name = name;
+
+		{
+			std::lock_guard<std::mutex> lock(m_mutex);
+			m_sessions[client].characters.push_back(character);
+		}
+
+		SendPayload(client, BuildCreateCharacter(character));
+		break;
+	}
+
+	case GS2CL_PROT_DELETECHARACTER:
+	{
+		mu_uint8 slotIndex = 0;
+		if (!ParseSlotIndex(buffer, size, slotIndex))
+		{
+			break;
+		}
+
+		std::cout << "[DELETE] slot=" << (int)slotIndex << std::endl;
+
+		{
+			std::lock_guard<std::mutex> lock(m_mutex);
+			if (slotIndex < m_sessions[client].characters.size())
+			{
+				m_sessions[client].characters.erase(m_sessions[client].characters.begin() + slotIndex);
+			}
+		}
+
+		SendPayload(client, BuildDeleteCharacter(0, slotIndex));
+		break;
+	}
+
+	case GS2CL_PROT_SELECTCHARACTER:
+	{
+		mu_uint8 slotIndex = 0;
+		if (!ParseSlotIndex(buffer, size, slotIndex))
+		{
+			break;
+		}
+
+		std::cout << "[SELECT] slot=" << (int)slotIndex << std::endl;
+
+		ElionCharacterInfo character;
+		std::memset(&character, 0, sizeof(character));
+		character.GuildStatus = -1;
+		character.Level = 1;
+		character.DarkRavenLevel = 0;
+		character.Class = 0;
+		character.SubClass = 0;
+		character.ControlCode = 0;
+		character.PkLevel = 0;
+		character.Name = "Hero";
+
+		{
+			std::lock_guard<std::mutex> lock(m_mutex);
+			if (slotIndex < m_sessions[client].characters.size())
+			{
+				character = m_sessions[client].characters[slotIndex];
+			}
+		}
+
+		SendPayload(client, BuildSelectCharacter(character, 1, 90.0f, 0, 0, 0));
+		break;
+	}
+
+	case GS2CL_PROT_LOGOUT:
+	{
+		mu_uint8 type = 0;
+		if (ParseLogout(buffer, size, type))
+		{
+			std::cout << "[LOGOUT] type=" << (int)type << std::endl;
+			SendPayload(client, BuildLogoutResponse(type));
+		}
+		break;
+	}
+
+	case GS2CL_PROT_LIVE:
+	{
+		break;
+	}
+
+	case GS2CL_PROT_CHAT:
+	{
+		std::cout << "[CHAT] size=" << size << std::endl;
+		break;
+	}
+
+	default:
+		std::cout << "[UNKNOWN] protocol 0x" << std::hex << code << std::dec << " size=" << size << std::endl;
+		break;
 	}
 }
